@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Tresses | Luxury Hair Care</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --black: #050505;
+            --matte: #121212;
+            --glow: rgba(212, 175, 55, 0.4);
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            background-color: var(--black);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Transitions --- */
+        .page-section {
+            display: none;
+            min-height: 100vh;
+            animation: pageFade 0.6s ease-in-out;
+        }
+        .active-section { display: block; }
+        @keyframes pageFade { from { opacity: 0; } to { opacity: 1; } }
+
+        /* --- Navigation --- */
+        .navbar {
+            background: rgba(0, 0, 0, 0.95);
+            border-bottom: 1px solid var(--gold);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+        .nav-link { 
+            color: white !important; 
+            font-weight: 500; 
+            margin: 0 15px; 
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .nav-link:hover, .nav-link.active { 
+            color: var(--gold) !important; 
+            text-shadow: 0 0 8px var(--gold); 
+        }
+
+        /* --- HOME PAGE (Visual) --- */
+        #bg-video {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: -1; opacity: 0.6;
+        }
+        .hero {
+            height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display';
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+        .btn-gold {
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 12px 40px;
+            text-decoration: none;
+            transition: 0.4s;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .btn-gold:hover {
+            background: var(--gold); color: black;
+            box-shadow: 0 0 25px var(--gold);
+        }
+
+        /* --- REMEDIES GRID --- */
+        .section-title {
+            font-family: 'Playfair Display';
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        .remedy-card {
+            background: var(--matte);
+            border: 1px solid #333;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.5s;
+            cursor: pointer;
+        }
+        .remedy-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px var(--glow);
+        }
+        .remedy-card img {
+            width: 100%; height: 280px; object-fit: cover;
+        }
+        .card-label {
+            padding: 15px; text-align: center; color: var(--gold); font-size: 1.1rem;
+        }
+
+        /* --- MODAL (Non-Scrollable Laptop) --- */
+        .modal-content {
+            background: #080808;
+            border: 1px solid var(--gold);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .modal-body {
+            display: flex; height: 520px; padding: 0;
+        }
+        .m-left { width: 45%; border-right: 1px solid var(--gold); }
+        .m-left img { width: 100%; height: 100%; object-fit: cover; }
+        .m-right { width: 55%; padding: 45px; display: flex; flex-direction: column; justify-content: center; }
+        .step-title { color: var(--gold); font-family: 'Playfair Display'; font-size: 1.8rem; margin-bottom: 20px; }
+        .gold-label { color: var(--gold); font-weight: bold; text-transform: uppercase; font-size: 0.8rem; }
+
+        /* --- TUTORIALS (Pinterest Style) --- */
+        .v-card {
+            aspect-ratio: 9/16;
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.4s;
+            margin-bottom: 20px;
+        }
+        .v-card:hover { border-color: var(--gold); transform: scale(1.02); }
+        iframe { width: 100%; height: 100%; border: none; }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            .modal-body { flex-direction: column; height: auto; max-height: 90vh; overflow-y: auto; }
+            .m-left, .m-right { width: 100%; }
+            .m-left { height: 200px; border-right: none; border-bottom: 1px solid var(--gold); }
+            .m-right { padding: 25px; }
+        }
+
+        html, body {
+  height: 100%;
+  background: #000;
+  font-family: Arial, sans-serif;
+  color: #d2b48c;
+  overflow-x: hidden;
+}
+
+.features {
+  background: black;
+  border-bottom: 1px solid goldenrod;
+  padding: 40px 0;
+  text-align: center;
+}
+.features i {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: goldenrod;
+  transition: 0.3s;
+}
+.features h6 {
+  color: #fff;
+  font-weight: bold;
+}
+.features p {
+  font-size: 14px;
+  color: #d2b48c;
+}
+.features .col-md-3:hover i {
+  color: gold;
+  transform: translateY(-5px);
+}
+
+.footer {
+  background: #000;
+  border-top: 1px solid gold;
+  padding: 50px 0;
+}
+.footer h6 {
+  color: gold;
+  margin-bottom: 15px;
+}
+.footer ul {
+  list-style: none;
+  padding: 0;
+}
+.footer ul li {
+  margin-bottom: 8px;
+}
+.footer ul li a {
+  color: #d2b48c;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.footer ul li a:hover {
+  color: #42361a;
+  padding-left: 5px;
+}
+
+.social-icons i {
+  margin-right: 12px;
+  color: #C6A75E;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.social-icons i:hover {
+  color: #E0C27A;
+  transform: scale(1.1);
+}
+
+.search-box {
+  position: relative;
+  max-width: 250px;
+}
+.search-box i {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: gold;
+}
+.search-box input {
+  width: 100%;
+  padding: 10px 12px 10px 38px;
+  background: #111;
+  border: 1px solid #C6A75E;
+  border-radius: 30px;
+  color: #fff;
+  outline: none;
+}
+
+.copyright {
+  background: #0d0d0d;
+  text-align: center;
+  padding: 12px 0;
+  color: #C6A75E;
+  font-size: 14px;
+}
+
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: #000;
+  color: #C6A75E;
+  padding: 12px 15px;
+  border-radius: 50%;
+  border: 1px solid #C6A75E;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+.whatsapp:hover {
+  background: #C6A75E;
+  color: #000;
+  box-shadow: 0 0 15px rgba(204, 186, 143, 0.6);
+}
+.top-header{
+    background:#000;
+    color:var(--gold);
+    padding:8px 0;
+    font-size:14px;
+    border-bottom:1px solid var(--gold);
+}
+
+.navbar-brand{
+    font-family:'Playfair Display', serif;
+    font-size:24px;
+    color:var(--gold)!important;
+    letter-spacing:2px;
+}
+
+.navbar-toggler{
+    border:1px solid var(--gold);
+}
+
+.navbar-toggler-icon{
+    filter:invert(1);
+}
+    </style>
+</head>
+<body>
+
+     <div class="top-header text-center">Luxury Hair Studio, Karachi</div>
+
+
+  
+ <nav class="navbar navbar-expand-lg" style="padding:10px 20px;" >
+<div class="container-fluid" style="display:flex; align-items:center;"><img src="logo.PNG" style="height:40px; width:40px; border: 5px; object-fit:cover; margin-right:10px;">
+
+   <a class="navbar-brand" href="index.html"
+       style="font-size:28px; font-weight:600; margin:0;">
+       Gloss & Grace
+    </a>
+<!-- <a class="navbar-brand" href="#"></i>Gloss & Grace</a> -->
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="nav">
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+
+<li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Treatments</a>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="hair therapy.html">Hair Loss</a></li>
+    <li><a class="dropdown-item" href="greyinghair.html">Graying</a></li>
+    <li><a class="dropdown-item" href="hair-therapy.html">Hair Growth Therapy</a></li>
+    <li><a class="dropdown-item" href="premature.html">Premature Baldness</a></li>
+  </ul>
+</li>
+
+<li class="nav-item"><a class="nav-link" href="remedies.html">Home Remedies</a></li>
+<li class="nav-item"><a class="nav-link" href="equipments.html">Equipments</a></li>
+<li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+<li class="nav-item"><a class="nav-link" href="latest-development.html">Latest</a></li>
+<li class="nav-item"><a class="nav-link" href="contact us.html">Contact us</a></li>
+<li class="nav-item"><a class="nav-link" href="aboutus.html">About us</a></li>
+<li class="nav-item"><a class="nav-link" href="shipment.html">Shipment</a></li>
+<li class="nav-item"><a class="nav-link" href="delivery method.html">Delivery</a></li>
+
+</ul>
+</div>
+</div>
+</nav>
+
+    <video autoplay muted loop id="bg-video">
+        <source src="spa.mp4" type="video/mp4">
+        
+    </video>
+
+    
+
+    <section id="home" class="page-section active-section">
+        <div class="hero">
+            <div>
+                <h1>Hair Care<br>Home Remedies</h1>
+                <p style="letter-spacing: 5px; font-weight: 300;">ORGANIC • LUXURY • RESULTS</p>
+                <br>
+                <a onclick="navigate('remedies')" class="btn-gold">START JOURNEY</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="remedies" class="page-section">
+        <div class="container py-5 mt-5">
+            <h2 class="section-title">7 Golden Remedies</h2>
+            <div class="row g-4 justify-content-center" id="remedy-grid">
+                </div>
+        </div>
+    </section>
+
+    <section id="tutorials" class="page-section">
+        <div class="container py-5 mt-5">
+            <h2 class="section-title">Visual Tutorials</h2>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6 col-6">
+                    <div class="v-card"><iframe src="spa1.mp4"></iframe></div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-6">
+                    <div class="v-card"><iframe src="spa2.mp4"></iframe></div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-6">
+                    <div class="v-card"><iframe src="spa3.mp4"></iframe></div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-6">
+                    <div class="v-card"><iframe src="spa5.mp4"></iframe></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features py-4">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-md-3">
+        <i class="fa-solid fa-truck"></i>
+        <h6>SHIPPING</h6>
+        <p>Free shipping order above<br>10,000 PKR</p>
+      </div>
+      <div class="col-md-3">
+        <i class="fa-solid fa-headset"></i>
+        <h6>SUPPORT 24/7</h6>
+        <p>Contact us 24 hours a day,<br>7 days a week</p>
+      </div>
+      <div class="col-md-3">
+        <i class="fa-solid fa-rotate-left"></i>
+        <h6>7 DAYS RETURN</h6>
+        <p>Simply return it within 7 days<br>for an exchange</p>
+      </div>
+      <div class="col-md-3">
+        <i class="fa-solid fa-lock"></i>
+        <h6>100% PAYMENT SECURE</h6>
+        <p>We ensure secure payment<br>with PEV</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-3 mb-4">
+        <p><i class="fa-solid fa-location-dot me-2"></i>Near Lucky Textile, Karachi.</p>
+        <p><i class="fa-solid fa-envelope me-2"></i>glose&grace80@gmail.com</p>
+        <p><i class="fa-solid fa-phone me-2"></i>+92 317 7575701</p>
+
+        <div class="social-icons mt-3">
+
+          <a href="https://www.facebook.com/login" target="_blank">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+
+          <a href="https://www.instagram.com/accounts/login/" target="_blank">
+            <i class="fab fa-instagram"></i>
+          </a>
+
+          <a href="https://twitter.com/login" target="_blank">
+            <i class="fab fa-twitter"></i>
+          </a>
+
+          <a href="https://www.threads.net/login" target="_blank">
+            <i class="fab fa-threads"></i>
+          </a>
+
+          <a href="https://www.tiktok.com/login" target="_blank">
+            <i class="fab fa-tiktok"></i>
+          </a>
+
+          <a href="https://www.pinterest.com/login/" target="_blank">
+            <i class="fab fa-pinterest"></i>
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h6>POLICIES</h6>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Refund Policy</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Return & Exchange Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h6>INFORMATION</h6>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">About SS Collection</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h6>Newsletter Signup</h6>
+      
+        <p>Subscribe to our newsletter and get 10% off your first purchase</p>
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Search..." />
+        </div>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+<div class="copyright">
+  Copyright © 2026 Gloss & Grace – Developed by Aptech batch no 2510G1
+</div>
+
+<a href="https://wa.me/923177575701" target="_blank" class="whatsapp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+    <div id="modal-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Data for 7 Remedies
+        const remedyData = [
+            {id:1, name: "Rosemary Infusion", img: "pic0.jpg", steps: "Boil fresh rosemary sprigs in 2 cups of water for 15 minutes. Cool and strain.", use: "Spray on scalp daily. No need to wash off. Boosts blood circulation."},
+            {id:2, name: "Aloe Vera Silk", img: "pic2.jpg", steps: "Extract fresh gel. Mix with 1 spoon of Coconut oil and blend.", use: "Apply from roots to tips. Wash after 45 minutes for glass-like shine."},
+            {id:3, name: "Onion Growth Therapy", img: "onion juice.png", steps: "Grind 1 red onion, squeeze juice through a cloth.", use: "Massage on thin patches. Leave for 20 mins. Wash with mild shampoo."},
+            {id:4, name: "Coconut & Curry", img: "pic4.jpg", steps: "Heat coconut oil with a handful of curry leaves until they turn dark.", use: "Warm oil massage twice a week. Prevents premature greying."},
+            {id:5, name: "Egg Protein Mask", img: "pic5.jpg", steps: "Whisk 1 egg with 2 spoons of yogurt and 1 spoon honey.", use: "Apply on hair for 20 mins. Rinse with COLD water only (to avoid smell)."},
+            {id:6, name: "Rice Water Rinse", img: "pic6.jpg", steps: "Soak rice in water for 24 hours until it ferments slightly.", use: "Use as a final rinse after shampooing. Strengthens the hair shaft."},
+            {id:7, name: "Coffee Scalp Scrub", img: "pic7.jpg", steps: "Mix coffee grounds with brown sugar and a bit of oil.", use: "Gently scrub scalp for 5 minutes. Exfoliates and triggers growth."}
+        ];
+
+        // Injecting Cards and Modals
+        const grid = document.getElementById('remedy-grid');
+        const modals = document.getElementById('modal-container');
+
+        remedyData.forEach(item => {
+            grid.innerHTML += `
+                <div class="col-lg-3 col-md-4 col-sm-6 col-10">
+                    <div class="remedy-card" data-bs-toggle="modal" data-bs-target="#modal${item.id}">
+                        <img src="${item.img}" alt="${item.name}">
+                        <div class="card-label"><b>${item.name}</b></div>
+                    </div>
+                </div>
+            `;
+            modals.innerHTML += `
+                <div class="modal fade" id="modal${item.id}" tabindex="-1">
+                    <div class="modal-dialog modal-lg modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-body">
+                                <div class="m-left"><img src="${item.img}"></div>
+                                <div class="m-right">
+                                    <h2 class="step-title">${item.name}</h2>
+                                    <p><span class="gold-label">The Steps:</span><br>${item.steps}</p>
+                                    <hr style="border-color:#333">
+                                    <p><span class="gold-label">How to Use:</span><br>${item.use}</p>
+                                    <button class="btn btn-outline-warning mt-4 w-50" data-bs-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        // SPA Navigation Logic
+        function navigate(sectionId) {
+            // Update Sections
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active-section'));
+            document.getElementById(sectionId).classList.add('active-section');
+
+            // Update Nav Links
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            // Handle Video Visibility (Only on Home)
+            const video = document.getElementById('bg-video');
+            video.style.opacity = (sectionId === 'home') ? '0.6' : '0.1'; 
+
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hair Care Products</title> 
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+
+<style>
+
+  html, body{
+    margin:0;
+    padding:0;
+    height:100%;
+    font-family:'Segoe UI',sans-serif;
+    background:#0f0f0f;
+    color:#f3ead7;
+}
+
+
+:root{ --gold:#d4af37; }
+body{ font-family:'Poppins',sans-serif; background:#000; color:#fff; }
+.top-header{ background:#111; color:var(--gold); padding:8px 0; text-align:center; }
+
+.navbar{ background:#000; padding:15px 0; }
+.navbar-brand{ font-family:'Playfair Display',serif; color:var(--gold)!important; font-size:26px; }
+.nav-link{ color:#fff!important; margin-left:20px; }
+.nav-link:hover{ color:var(--gold)!important; }
+
+.navbar .dropdown-menu { background:#111; border:1px solid var(--gold); }
+.navbar .dropdown-item { color:#fff; }
+.navbar .dropdown-item:hover{ background-color:var(--gold); color:#000; }
+.main-container{
+    display:flex;
+    min-height:100vh;
+}
+
+/* ===== NAVBAR GLOBAL FONT ===== */
+.navbar,
+.navbar *{
+    font-family:'Poppins',sans-serif !important;
+}
+
+/* ===== NAV LINKS ===== */
+.nav-link{
+    color:#d4af37 !important;
+    font-size:15px;
+    font-weight:500;
+    letter-spacing:.5px;
+    transition:.3s;
+}
+
+/* shimmer hover effect */
+.nav-link:hover{
+    color:#fff !important;
+    text-shadow:
+        0 0 5px #d4af37,
+        0 0 12px #d4af37,
+        0 0 18px #d4af37;
+}
+
+/* ===== DROPDOWN BOX ===== */
+.navbar .dropdown-menu{
+    background:#000 !important;
+    border:1px solid #d4af37 !important;
+    border-radius:12px;
+    padding:8px;
+    box-shadow:0 0 15px rgba(212,175,55,.35);
+    animation:dropdownFade .3s ease;
+}
+
+/* dropdown animation */
+@keyframes dropdownFade{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* ===== DROPDOWN LINKS ===== */
+.navbar .dropdown-item{
+    color:#d4af37 !important;
+    font-size:14px;
+    border-radius:8px;
+    transition:.3s;
+}
+
+/* hover effect */
+.navbar .dropdown-item:hover{
+    background:#d4af37 !important;
+    color:#000 !important;
+    box-shadow:0 0 10px rgba(212,175,55,.7);
+}
+
+/* ===== DROPDOWN TOGGLE ICON ===== */
+.dropdown-toggle::after{
+    filter:brightness(0) saturate(100%) invert(77%) sepia(38%) saturate(519%) hue-rotate(5deg) brightness(96%) contrast(88%);
+}
+
+
+:root {
+  --bg-main:#0b0b0b;
+  --card-bg:#111;
+  --gold:#d4af37;
+  --text:#cfcfcf;
+}
+:root{
+  --bg-main:#0b0b0b;
+  --card-bg:#111;
+  --gold:#d4af37;
+  --text:#cfcfcf;
+}
+body{
+  background:var(--bg-main);
+  color:var(--text);
+  font-family:Arial, sans-serif;
+}
+.section{ padding:60px 0; }
+h2{ color:var(--gold); text-align:center; margin-bottom:40px; }
+
+.product-card{
+  background:var(--card-bg);
+  border:1px solid #222;
+  border-radius:12px;
+  padding:20px;
+  text-align:center;
+  transition:0.4s;
+  height:100%;
+}
+.product-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 10px 25px rgba(212,175,55,0.3);
+  border-color:var(--gold);
+}
+.product-card img{
+  max-height:150px;
+  object-fit:cover;
+  margin-bottom:10px;
+  border-radius:8px;
+}
+
+.view-btn{
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  padding:6px 14px;
+  border-radius:25px;
+  transition:0.3s;
+}
+.view-btn:hover{
+  background:var(--gold);
+  color:#000;
+}
+
+.modal-content{
+  background:#111;
+  color:white;
+  border:2px solid var(--gold);
+  border-radius:12px;
+}
+.modal-title{color:var(--gold); font-weight:bold;}
+
+.add-cart-qty button{
+  background:var(--gold);
+  border:none;
+  padding:4px 10px;
+  font-weight:bold;
+  border-radius:4px;
+}
+.add-cart-qty span{
+  min-width:25px;
+  display:inline-block;
+  text-align:center;
+}
+
+.btn-gold{
+  background:var(--gold);
+  color:#000;
+  border:none;
+  padding:8px 16px;
+  border-radius:6px;
+}
+
+#cart-summary{
+  background:#111;
+  border:1px solid #222;
+  border-radius:10px;
+  padding:20px;
+  margin-top:40px;
+  transition:0.3s;
+}
+
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:10px;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes cartGlow {
+  0% { box-shadow: 0 0 0px var(--gold); }
+  50% { box-shadow: 0 0 30px var(--gold); }
+  100% { box-shadow: 0 0 0px var(--gold); }
+}
+.cart-highlight {
+  animation: cartGlow 1s ease;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+.cart-shake {
+  animation: shake 0.4s ease;
+}
+
+/* ===== TEXT ANIMATION ===== */
+@keyframes fadeInUp {
+  from {opacity:0; transform: translateY(20px);}
+  to {opacity:1; transform: translateY(0);}
+}
+.animated-text p{
+  animation: fadeInUp 0.7s ease forwards;
+  opacity:0;
+  margin-bottom:8px;
+}
+
+/* ===== CHECKOUT MODAL STYLING ===== */
+#checkout-body{
+  max-height:480px;
+  overflow-y:auto;
+  padding:15px 10px;
+}
+
+/* Checkout items updated: row layout with tight spacing */
+.checkout-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  padding:8px 10px;
+  border-bottom:1px solid #333;
+  gap:10px;
+}
+
+.checkout-item div{
+  flex:1;
+}
+
+.checkout-item span:last-child{
+  font-weight:bold;
+  white-space:nowrap;
+}
+
+.checkout-item .desc{
+  font-weight:normal;
+  color:#ccc;
+  font-size:0.9rem;
+  margin-top:2px;
+  line-height:1.2rem;
+}
+
+#checkout-total{
+  font-size:1.3rem;
+  font-weight:bold;
+}
+
+html, body {
+  height: 100%;
+  background: #000;
+  font-family: Arial, sans-serif;
+  color: #d2b48c;
+  overflow-x: hidden;
+}
+
+.features {
+  background: black;
+  border-bottom: 1px solid goldenrod;
+  padding: 40px 0;
+  text-align: center;
+}
+.features i {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: goldenrod;
+  transition: 0.3s;
+}
+.features h6 {
+  color: #fff;
+  font-weight: bold;
+}
+.features p {
+  font-size: 14px;
+  color: #d2b48c;
+}
+.features .col-md-3:hover i {
+  color: gold;
+  transform: translateY(-5px);
+}
+
+.footer {
+  background: #000;
+  border-top: 1px solid gold;
+  padding: 50px 0;
+}
+.footer h6 {
+  color: gold;
+  margin-bottom: 15px;
+}
+.footer ul {
+  list-style: none;
+  padding: 0;
+}
+.footer ul li {
+  margin-bottom: 8px;
+}
+.footer ul li a {
+  color: #d2b48c;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.footer ul li a:hover {
+  color: #42361a;
+  padding-left: 5px;
+}
+
+.social-icons i {
+  margin-right: 12px;
+  color: #C6A75E;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.social-icons i:hover {
+  color: #E0C27A;
+  transform: scale(1.1);
+}
+
+.search-box {
+  position: relative;
+  max-width: 250px;
+}
+.search-box i {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: gold;
+}
+.search-box input {
+  width: 100%;
+  padding: 10px 12px 10px 38px;
+  background: #111;
+  border: 1px solid #C6A75E;
+  border-radius: 30px;
+  color: #fff;
+  outline: none;
+}
+
+.copyright {
+  background: #0d0d0d;
+  text-align: center;
+  padding: 12px 0;
+  color: #C6A75E;
+  font-size: 14px;
+}
+
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: #000;
+  color: #C6A75E;
+  padding: 12px 15px;
+  border-radius: 50%;
+  border: 1px solid #C6A75E;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+.whatsapp:hover {
+  background: #C6A75E;
+  color: #000;
+  box-shadow: 0 0 15px rgba(204, 186, 143, 0.6);
+}
+
+
+</style>
+</head>
+<body>
+
+  <div class="top-header text-center">Luxury Hair Studio, Karachi</div>
+
+
+  
+  <nav class="navbar navbar-expand-lg" style="padding:10px 20px;" >
+<div class="container-fluid" style="display:flex; align-items:center;"><img src="logo.PNG" style="height:40px; width:40px; border: 5px; object-fit:cover; margin-right:10px;">
+
+   <a class="navbar-brand" href="index.html"
+       style="font-size:28px; font-weight:600; margin:0;">
+       Gloss & Grace
+    </a>
+<!-- <a class="navbar-brand" href="#"></i>Gloss & Grace</a> -->
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="nav">
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+
+<li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Treatments</a>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="hair therapy.html">Hair Loss</a></li>
+    <li><a class="dropdown-item" href="greyinghair.html">Graying</a></li>
+    <li><a class="dropdown-item" href="hair-therapy.html">Hair Growth Therapy</a></li>
+    <li><a class="dropdown-item" href="premature.html">Premature Baldness</a></li>
+  </ul>
+</li>
+
+<li class="nav-item"><a class="nav-link" href="remedies.html">Home Remedies</a></li>
+<li class="nav-item"><a class="nav-link" href="equipments.html">Equipments</a></li>
+<li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+<li class="nav-item"><a class="nav-link" href="latest-development.html">Latest</a></li>
+<li class="nav-item"><a class="nav-link" href="contact us.html">Contact us</a></li>
+<li class="nav-item"><a class="nav-link" href="aboutus.html">About us</a></li>
+<li class="nav-item"><a class="nav-link" href="shipment.html">Shipment</a></li>
+<li class="nav-item"><a class="nav-link" href="delivery method.html">Delivery</a></li>
+
+</ul>
+</div>
+</div>
+</nav>
+
+<section class="section">
+<div class="container">
+<h2>Hair Care Products</h2>
+<div class="row g-4" id="product-cards"></div>
+
+<div id="cart-summary">
+<h4>Cart Summary</h4>
+<div id="cart-items"></div>
+<h5 id="grand-total" class="mt-3"></h5>
+<button class="btn btn-gold mt-3" id="checkout-btn" style="display:none;">Checkout</button>
+</div>
+</div>
+</section>
+
+<!-- Product Modal -->
+<div class="modal fade" id="productModal" tabindex="-1">
+  <div class="modal-dialog modal-md modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"></h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body animated-text text-center">
+        <img src="" class="img-fluid mb-3" style="max-height:200px; object-fit:cover; border-radius:8px;">
+        <div id="modal-price" class="mb-2"></div>
+        <div class="animated-text"></div>
+        <div class="add-cart-qty mb-3 d-flex justify-content-center align-items-center gap-2">
+          <button id="minus">-</button>
+          <span id="qty">1</span>
+          <button id="plus">+</button>
+        </div>
+        <button class="btn btn-gold w-100" id="addCart">Add To Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Checkout Modal -->
+<div class="modal fade" id="checkoutModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered" style="max-width:600px;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fs-3">Checkout Summary</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="checkout-body"></div>
+      <div class="modal-footer d-flex flex-column align-items-start" style="padding:20px 30px;">
+        <h4 id="checkout-total" class="mb-3"></h4>
+        <button class="btn btn-gold btn-lg w-100">Proceed to Pay</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const products = [
+{name:'Hair Cream', image:'https://www.rgdaily.com/wp-content/uploads/2020/09/aime-skincare-hair-care-natural-holistic-beauty-beige-aesthetic-cosmetics-product-photography-9.jpg', price:3099, oldPrice:7000, description:'Nourishes and smoothens hair. Soft texture, lightweight formula, prevents frizz and split ends.'},
+{name:'Shampoo', image:'shampo.png', price:1599, oldPrice:null, description:'Cleanses scalp and strengthens hair. Enriched with vitamins, gives shine and volume.'},
+{name:'Conditioner', image:'conditionar.png', price:999, oldPrice:1200, description:'Softens and detangles hair. Smooth, silky feel with hydration boost.'},
+{name:'Hair Mask', image:'hairmask.png', price:899, oldPrice:null, description:'Deep conditioning for dry hair. Repairs damage, restores softness, nourishes deeply.'},
+{name:'Serum', image:'serum.png', price:799, oldPrice:null, description:'For sleek and shiny hair. Lightweight, reduces frizz, adds long-lasting shine.'},
+{name:'Hairspray', image:'spray.png', price:699, oldPrice:null, description:'Hold and style hair. Flexible hold, humidity resistant, keeps hair in place.'},
+{name:'Hair Oil', image:'oil.png', price:499, oldPrice:600, description:'Nourishes scalp. Promotes growth, reduces dryness and split ends.'},
+{name:'Scalp Massager', image:'scalp.png', price:1299, oldPrice:null, description:'Stimulates circulation. Relieves tension, relaxes scalp, improves hair health.'},
+{name:'Comb Set', image:'comb.png', price:299, oldPrice:null, description:'Easy detangling. Smooth teeth, prevents breakage, gentle on hair.'},
+{name:'Hair Clips', image:'clips.png', price:199, oldPrice:null, description:'Strong grip clips. Stylish and durable, perfect for any hairstyle.'},
+{name:'Curling Iron', image:'iron .png', price:3999, oldPrice:4500, description:'Create curls easily. Adjustable heat, fast styling, long-lasting curls.'},
+{name:'Straightener', image:'straightner.png', price:3999, oldPrice:4500, description:'Smooth straight hair. Ceramic plates, quick heating, anti-frizz technology.'},
+{name:'Hair Dryer', image:'dryer.png', price:3499, oldPrice:null, description:'Quick drying. Powerful airflow, protects hair, salon finish at home.'},
+{name:'Spa Cap', image:'spa.png', price:899, oldPrice:null, description:'Enhances absorption. Soft fabric, comfortable fit, improves hair treatments.'}
+];
+
+const container = document.getElementById('product-cards');
+const modalEl = document.getElementById('productModal');
+const modal = new bootstrap.Modal(modalEl);
+const modalTitle = modalEl.querySelector('.modal-title');
+const modalBody = modalEl.querySelector('.modal-body');
+let cart = [];
+
+// Populate products
+products.forEach((prod,index)=>{
+  container.innerHTML += `
+  <div class="col-md-3">
+    <div class="product-card text-center">
+      <img src="${prod.image}">
+      <h5>${prod.name}</h5>
+      <p>${prod.description}</p>
+      <button class="view-btn" data-index="${index}">View Details</button>
+    </div>
+  </div>`;
+});
+
+// Product modal click
+container.addEventListener('click', function(e){
+  const btn = e.target.closest('.view-btn');
+  if(!btn) return;
+
+  const index = parseInt(btn.getAttribute('data-index'));
+  const prod = products[index];
+  if(!prod) return;
+
+  modalTitle.textContent = prod.name;
+
+  let priceHTML = prod.oldPrice ?
+  `<h4 style="color:red; font-weight:bold;">Rs.${prod.price} <s style="color:#ccc; font-weight:normal;">Rs.${prod.oldPrice}</s></h4>` :
+  `<h4 style="color:red; font-weight:bold;">Rs.${prod.price}</h4>`;
+
+  modalBody.querySelector('img').src = prod.image;
+  modalBody.querySelector('#modal-price').innerHTML = priceHTML;
+
+  modalBody.querySelector('.animated-text').innerHTML = `
+      <p>Product: ${prod.name}</p>
+      <p>Benefits: ${prod.description}</p>
+      <p>Quality: Premium and tested</p>
+      <p>Recommended for all hair types</p>
+      <p>Tip: Use daily for best results</p>
+  `;
+
+  let quantity = 1;
+  modalBody.querySelector('#qty').textContent = quantity;
+
+  modalBody.querySelector('#plus').onclick = ()=>{ quantity++; modalBody.querySelector('#qty').textContent = quantity; };
+  modalBody.querySelector('#minus').onclick = ()=>{ if(quantity>1){quantity--; modalBody.querySelector('#qty').textContent = quantity;} };
+  modalBody.querySelector('#addCart').onclick = ()=>{
+    cart.push({ name:prod.name, price:prod.price, qty:quantity, description:prod.description });
+    updateCart();
+    modal.hide();
+  };
+
+  modal.show();
+});
+
+// Update cart
+function updateCart(){
+  const cartDiv = document.getElementById('cart-items');
+  const checkout = document.getElementById('checkout-btn');
+  const cartBox = document.getElementById('cart-summary');
+
+  cartDiv.innerHTML = '';
+  let total = 0;
+  cart.forEach(item=>{
+    total += item.price * item.qty;
+    cartDiv.innerHTML += `<div class="cart-item"><span>${item.name} x ${item.qty}</span><span>Rs.${item.price * item.qty}</span></div>`;
+  });
+
+  document.getElementById('grand-total').innerHTML = `<strong>Total: Rs.${total}</strong>`;
+  checkout.style.display = cart.length ? 'block' : 'none';
+
+  cartBox.scrollIntoView({behavior:'smooth'});
+  cartBox.classList.remove('cart-highlight','cart-shake');
+  void cartBox.offsetWidth;
+  cartBox.classList.add('cart-highlight','cart-shake');
+}
+
+// Checkout modal logic
+const checkoutModalEl = document.getElementById('checkoutModal');
+const checkoutModal = new bootstrap.Modal(checkoutModalEl);
+const checkoutBody = document.getElementById('checkout-body');
+const checkoutTotal = document.getElementById('checkout-total');
+
+document.getElementById('checkout-btn').addEventListener('click', ()=>{
+  checkoutBody.innerHTML = '';
+  let total = 0;
+  cart.forEach(item=>{
+    total += item.price * item.qty;
+    checkoutBody.innerHTML += `
+      <div class="checkout-item">
+        <div>
+          <span>${item.name} x ${item.qty}</span>
+          <div class="desc">${item.description}</div>
+        </div>
+        <span>Rs.${item.price * item.qty}</span>
+      </div>`;
+  });
+  checkoutTotal.innerHTML = `<strong>Total: Rs.${total}</strong>`;
+  checkoutModal.show();
+});
+</script>
+
+
+<section class="features py-4">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-md-3">
+        <i class="fa-solid fa-truck"></i>
+        <h6>SHIPPING</h6>
+        <p>Free shipping order above<br>10,000 PKR</p>
+      </div>
+      <div class="col-md-3">
+        <i class="fa-solid fa-headset"></i>
+        <h6>SUPPORT 24/7</h6>
+        <p>Contact us 24 hours a day,<br>7 days a week</p>
+      </div>
+      <div class="col-md-3">
+        <i class="fa-solid fa-rotate-left"></i>
+        <h6>7 DAYS RETURN</h6>
+        <p>Simply return it within 7 days<br>for an exchange</p>
+      </div>
+      <div class="col-md-3">
+        <i class="fa-solid fa-lock"></i>
+        <h6>100% PAYMENT SECURE</h6>
+        <p>We ensure secure payment<br>with PEV</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-3 mb-4">
+        <p><i class="fa-solid fa-location-dot me-2"></i>Near Lucky Textile, Karachi.</p>
+        <p><i class="fa-solid fa-envelope me-2"></i>glose&grace80@gmail.com</p>
+        <p><i class="fa-solid fa-phone me-2"></i>+92 317 7575701</p>
+
+        <div class="social-icons mt-3">
+
+          <a href="https://www.facebook.com/login" target="_blank">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+
+          <a href="https://www.instagram.com/accounts/login/" target="_blank">
+            <i class="fab fa-instagram"></i>
+          </a>
+
+          <a href="https://twitter.com/login" target="_blank">
+            <i class="fab fa-twitter"></i>
+          </a>
+
+          <a href="https://www.threads.net/login" target="_blank">
+            <i class="fab fa-threads"></i>
+          </a>
+
+          <a href="https://www.tiktok.com/login" target="_blank">
+            <i class="fab fa-tiktok"></i>
+          </a>
+
+          <a href="https://www.pinterest.com/login/" target="_blank">
+            <i class="fab fa-pinterest"></i>
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h6>POLICIES</h6>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Refund Policy</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Return & Exchange Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h6>INFORMATION</h6>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">About SS Collection</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h6>Newsletter Signup</h6>
+      
+        <p>Subscribe to our newsletter and get 10% off your first purchase</p>
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Search..." />
+        </div>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+<div class="copyright">
+  Copyright © 2026 Gloss & Grace – Developed by Aptech batch no 2510G1
+</div>
+
+<a href="https://wa.me/923177575701" target="_blank" class="whatsapp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+</body>
+</html>

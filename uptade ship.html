@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gloss & Grace | Luxury Checkout</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+<style>
+
+html, body{
+    margin:0;
+    padding:0;
+    height:100%;
+    font-family:'Segoe UI',sans-serif;
+    background:#0f0f0f;
+    color:#f3ead7;
+}
+
+
+
+.main-container{
+    display:flex;
+    min-height:100vh;
+}
+
+.left-panel{
+    width:50%;
+    background:linear-gradient(145deg,#000,#1a1a1a);
+    padding:50px;
+    overflow-y:auto;
+}
+
+
+.logo{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.logo h2{
+    color:#c6a44c;
+    letter-spacing:3px;
+}
+
+.logo span{
+    font-size:13px;
+    letter-spacing:4px;
+}
+
+.logo i{
+    color:#c6a44c;
+}
+
+
+.custom-box{
+    border:1px solid #c6a44c;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:12px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.custom-box:hover,
+.custom-box.active{
+    background:#c6a44c;
+    color:#000;
+}
+
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border-radius:6px;
+    border:1px solid #c6a44c;
+    background:#f3ead7;
+}
+
+
+button{
+    width:102%;
+    padding:14px;
+    background:#c6a44c;
+    border:none;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    border-radius: 50px;
+}
+
+button:hover{
+    background:#000;
+    color:#c6a44c;
+    border:1px solid #c6a44c;
+}
+
+
+.error{
+    color:#ff4d4d;
+    font-size:13px;
+    margin-top:-10px;
+    margin-bottom:10px;
+}
+
+
+.shipping-code{
+    display:none;
+    margin-top:15px;
+    padding:12px;
+    border-radius:8px;
+    background:#c6a44c;
+    color:#000;
+    font-weight:bold;
+    text-align:center;
+}
+
+
+
+.right-panel{
+    width:50%;
+    position:relative;
+}
+
+.right-panel img{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.form-group{
+    margin-bottom:18px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border-radius:6px;
+    border:1px solid #c6a44c;
+    background:#f3ead7;
+    transition:0.3s;
+}
+
+input.error-border{
+    border:2px solid #ff4d4d;
+}
+
+.error{
+    color:#ff4d4d;
+    font-size:13px;
+    margin-top:5px;
+}
+
+.place-order-btn{
+    width:100%;
+    padding:14px;
+    background:#c6a44c;
+    border:none;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.place-order-btn:hover{
+    background:#000;
+    color:#c6a44c;
+    border:1px solid #c6a44c;
+}
+
+.shipping-code{
+    display:none;
+    margin-top:15px;
+    padding:12px;
+    background:#c6a44c;
+    color:#000;
+    font-weight:bold;
+    text-align:center;
+}
+
+
+
+
+
+@media(max-width:992px){
+    .main-container{
+        flex-direction:column;
+    }
+
+    .left-panel,
+    .right-panel{
+        width:100%;
+    }
+
+    .right-panel{
+        height:400px;
+        position:relative;
+    }
+
+    .right-panel img{
+        position:relative;
+        height:100%;
+    }
+}
+
+</style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg" style="padding:10px 20px;" >
+<div class="container-fluid" style="display:flex; align-items:center;"><img src="logo.PNG" style="height:40px; width:40px; border: 5px; object-fit:cover; margin-right:10px;">
+
+   <a class="navbar-brand" href="index.html"
+       style="font-size:28px; font-weight:600; margin:0;">
+       Gloss & Grace
+    </a>
+<!-- <a class="navbar-brand" href="#"></i>Gloss & Grace</a> -->
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="nav">
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+
+<li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Treatments</a>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="hair therapy.html">Hair Loss</a></li>
+    <li><a class="dropdown-item" href="greyinghair.html">Graying</a></li>
+    <li><a class="dropdown-item" href="hair-therapy.html">Hair Growth Therapy</a></li>
+    <li><a class="dropdown-item" href="premature.html">Premature Baldness</a></li>
+  </ul>
+</li>
+
+<li class="nav-item"><a class="nav-link" href="remedies.html">Home Remedies</a></li>
+<li class="nav-item"><a class="nav-link" href="equipments.html">Equipments</a></li>
+<li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+<li class="nav-item"><a class="nav-link" href="latest-development.html">Latest</a></li>
+<li class="nav-item"><a class="nav-link" href="contact us.html">Contact us</a></li>
+<li class="nav-item"><a class="nav-link" href="aboutus.html">About us</a></li>
+<li class="nav-item"><a class="nav-link" href="shipment.html">Shipment</a></li>
+<li class="nav-item"><a class="nav-link" href="delivery method.html">Delivery</a></li>
+
+</ul>
+</div>
+</div>
+</nav>
+
+<div class="main-container">
+
+   
+    <div class="left-panel">
+
+        <div class="logo">
+            <i class="fa-solid fa-spa fa-2x"></i>
+            <h2>GLOSS & GRACE</h2>
+            <span>HAIR CARE SALON</span>
+        </div>
+
+        <h4>Shipping Method</h4>
+        <div class="custom-box active" onclick="selectOption(this,'shipping')">
+            Standard Shipping – Rs 150
+        </div>
+
+        <h4 style="margin-top:25px;">Payment Method</h4>
+        <div class="custom-box active" onclick="selectOption(this,'payment')">
+            Cash on Delivery (COD)
+        </div>
+        <div class="custom-box" onclick="selectOption(this,'payment')">
+            Credit Card
+        </div>
+        <div class="custom-box" onclick="selectOption(this,'payment')">
+            PAYFAST (Debit/Credit/Wallet)
+        </div>
+        <div class="custom-box" onclick="selectOption(this,'payment')">
+            Bank Deposit
+        </div>
+
+        <h4 style="margin-top:25px;">Billing Details</h4>
+<form id="contactForm" novalidate>
+
+    <div class="form-group">
+        <input type="text" id="name" placeholder="Enter Full Name">
+        <div id="nameError" class="error"></div>
+    </div>
+
+    <div class="form-group">
+        <input type="email" id="email" placeholder="Enter Email Address">
+        <div id="emailError" class="error"></div>
+    </div>
+
+    <div class="form-group">
+        <input type="text" id="phone" placeholder="Enter 11 Digit Phone Number">
+        <div id="phoneError" class="error"></div>
+    </div>
+
+    <button type="submit" class="place-order-btn">
+        Place Order
+    </button>
+
+    <div id="shippingCodeBox" class="shipping-code"></div>
+
+</form>
+    </div>
+
+  
+    <div class="right-panel">
+        <img src="image.png" alt="Salon">
+    </div>
+
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+   
+    window.selectOption = function(element,type){
+        const boxes = document.querySelectorAll(".custom-box");
+        boxes.forEach(box=>{
+            if(box.innerText.includes(type === "shipping" ? "Shipping" : "")){
+                if(type==="shipping" && box.innerText.includes("Shipping")){
+                    box.classList.remove("active");
+                }
+            }
+        });
+
+        if(type === "payment"){
+            document.querySelectorAll("h4 + .custom-box, h4 + .custom-box ~ .custom-box")
+        }
+
+        if(type === "payment"){
+            const paymentBoxes = element.parentElement.querySelectorAll(".custom-box");
+            paymentBoxes.forEach(box=>{
+                if(!box.innerText.includes("Shipping")){
+                    box.classList.remove("active");
+                }
+            });
+        }
+
+        element.classList.add("active");
+    };
+
+
+ 
+
+    const form = document.getElementById("contactForm");
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const phoneInput = document.getElementById("phone");
+
+    const nameError = document.getElementById("nameError");
+    const emailError = document.getElementById("emailError");
+    const phoneError = document.getElementById("phoneError");
+
+    const shippingCodeBox = document.getElementById("shippingCodeBox");
+
+    function validateEmail(email){
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function validatePhone(phone){
+        return /^[0-9]{11}$/.test(phone);
+    }
+
+    function showError(input, errorElement, message){
+        input.classList.add("error-border");
+        errorElement.innerText = message;
+    }
+
+    function clearError(input, errorElement){
+        input.classList.remove("error-border");
+        errorElement.innerText = "";
+    }
+
+    // ===== REAL TIME VALIDATION =====
+
+    nameInput.addEventListener("input", function(){
+        if(nameInput.value.trim().length < 3){
+            showError(nameInput,nameError,"Minimum 3 characters required");
+        } else{
+            clearError(nameInput,nameError);
+        }
+    });
+
+    emailInput.addEventListener("input", function(){
+        if(!validateEmail(emailInput.value)){
+            showError(emailInput,emailError,"Enter valid email address");
+        } else{
+            clearError(emailInput,emailError);
+        }
+    });
+
+    phoneInput.addEventListener("input", function(){
+        if(!validatePhone(phoneInput.value)){
+            showError(phoneInput,phoneError,"Enter valid 11 digit number");
+        } else{
+            clearError(phoneInput,phoneError);
+        }
+    });
+
+   
+
+    form.addEventListener("submit", function(e){
+        e.preventDefault();
+
+        let valid = true;
+
+        if(nameInput.value.trim().length < 3){
+            showError(nameInput,nameError,"Minimum 3 characters required");
+            valid = false;
+        }
+
+        if(!validateEmail(emailInput.value)){
+            showError(emailInput,emailError,"Enter valid email address");
+            valid = false;
+        }
+
+        if(!validatePhone(phoneInput.value)){
+            showError(phoneInput,phoneError,"Enter valid 11 digit number");
+            valid = false;
+        }
+
+        if(valid){
+
+            let code = "GG-SALON-" + Math.floor(100000 + Math.random()*900000);
+
+            shippingCodeBox.style.display = "block";
+            shippingCodeBox.innerText = "Your Travel Shipping Code: " + code;
+
+            Swal.fire({
+                title: "Order Placed Successfully!",
+                html: `<b>Your Shipping Code:</b><br>${code}`,
+                icon: "success",
+                confirmButtonColor: "#c6a44c",
+                background: "#111",
+                color: "#f3ead7"
+            });
+
+            form.reset();
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>

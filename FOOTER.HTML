@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+
+<style>
+html,body{margin:0;padding:0;height:100%;font-family:'Segoe UI',sans-serif;background:#0f0f0f;color:#f3ead7;}
+:root{--gold:#d4af37;}
+body{font-family:'Poppins',sans-serif;background:#000;color:#fff;}
+.top-header{background:#111;color:var(--gold);padding:8px 0;text-align:center;}
+.navbar{background:#000;padding:15px 0;}
+.navbar-brand{font-family:'Playfair Display',serif;color:var(--gold)!important;font-size:26px;}
+.nav-link{color:#fff!important;margin-left:20px;}
+.nav-link:hover{color:var(--gold)!important;}
+
+.navbar .dropdown-menu{background:#111;border:1px solid var(--gold);}
+.navbar .dropdown-item{color:#fff;}
+.navbar .dropdown-item:hover{background-color:var(--gold);color:#000;}
+
+.navbar,.navbar *{font-family:'Poppins',sans-serif!important;}
+
+.nav-link{color:#d4af37!important;font-size:15px;font-weight:500;letter-spacing:.5px;transition:.3s;}
+.nav-link:hover{color:#fff!important;text-shadow:0 0 5px #d4af37,0 0 12px #d4af37,0 0 18px #d4af37;}
+
+.navbar .dropdown-menu{background:#000!important;border:1px solid #d4af37!important;border-radius:12px;padding:8px;box-shadow:0 0 15px rgba(212,175,55,.35);animation:dropdownFade .3s ease;}
+@keyframes dropdownFade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+.navbar .dropdown-item{color:#d4af37!important;font-size:14px;border-radius:8px;transition:.3s;}
+.navbar .dropdown-item:hover{background:#d4af37!important;color:#000!important;box-shadow:0 0 10px rgba(212,175,55,.7);}
+.dropdown-toggle::after{filter:brightness(0) saturate(100%) invert(77%) sepia(38%) saturate(519%) hue-rotate(5deg) brightness(96%) contrast(88%);}
+
+.features{background:black;border-bottom:1px solid goldenrod;padding:40px 0;text-align:center;}
+.features i{font-size:28px;margin-bottom:10px;color:goldenrod;transition:.3s;}
+.features h6{color:#fff;font-weight:bold;}
+.features p{font-size:14px;color:#d2b48c;}
+.features .col-md-3:hover i{color:gold;transform:translateY(-5px);}
+
+.footer{background:#000;border-top:1px solid gold;padding:50px 0;}
+.footer h6{color:gold;margin-bottom:15px;}
+.footer ul{list-style:none;padding:0;}
+.footer ul li{margin-bottom:8px;}
+.footer ul li a{color:#d2b48c;text-decoration:none;transition:.3s;}
+.footer ul li a:hover{color:#42361a;padding-left:5px;}
+
+.social-icons i{margin-right:12px;color:#C6A75E;cursor:pointer;transition:.3s;}
+.social-icons i:hover{color:#E0C27A;transform:scale(1.1);}
+
+.search-box{position:relative;max-width:250px;}
+.search-box i{position:absolute;top:50%;left:12px;transform:translateY(-50%);color:gold;}
+.search-box input{width:100%;padding:10px 12px 10px 38px;background:#111;border:1px solid #C6A75E;border-radius:30px;color:#fff;outline:none;}
+
+.copyright{background:#0d0d0d;text-align:center;padding:12px 0;color:#C6A75E;font-size:14px;}
+
+.whatsapp{position:fixed;bottom:20px;left:20px;background:#000;color:#C6A75E;padding:12px 15px;border-radius:50%;border:1px solid #C6A75E;text-decoration:none;transition:.3s ease;}
+.whatsapp:hover{background:#C6A75E;color:#000;box-shadow:0 0 15px rgba(204,186,143,.6);}
+</style>
+</head>
+<body>
+
+<div class="top-header text-center">Luxury Hair Studio, Karachi</div>
+
+<nav class="navbar navbar-expand-lg" style="padding:10px 20px;">
+<div class="container-fluid" style="display:flex;align-items:center;">
+
+<img src="logo.PNG" style="height:40px;width:40px;border-radius:50%;object-fit:cover;margin-right:10px;">
+
+<a class="navbar-brand" href="index.html" style="font-size:28px;font-weight:600;margin:0;">Gloss & Grace</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="nav">
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+
+<li class="nav-item dropdown">
+<a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Treatments</a>
+<ul class="dropdown-menu">
+<li><a class="dropdown-item" href="hair therapy.html">Hair Loss</a></li>
+<li><a class="dropdown-item" href="greyinghair.html">Graying</a></li>
+<li><a class="dropdown-item" href="hair-therapy.html">Hair Growth Therapy</a></li>
+<li><a class="dropdown-item" href="premature.html">Premature Baldness</a></li>
+</ul>
+</li>
+
+<li class="nav-item"><a class="nav-link" href="#remedies">Home Remedies</a></li>
+<li class="nav-item"><a class="nav-link" href="#equipments">Equipments</a></li>
+<li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+<li class="nav-item"><a class="nav-link" href="#latest">Latest</a></li>
+<li class="nav-item"><a class="nav-link" href="contact us.html">Contact us</a></li>
+<li class="nav-item"><a class="nav-link" href="e project copy/e project/aboutus.html">About us</a></li>
+<li class="nav-item"><a class="nav-link" href="#shipment">Shipment</a></li>
+
+</ul>
+</div>
+</div>
+</nav>
+
+<section class="features py-4">
+<div class="container">
+<div class="row text-center">
+<div class="col-md-3"><i class="fa-solid fa-truck"></i><h6>SHIPPING</h6><p>Free shipping order above<br>10,000 PKR</p></div>
+<div class="col-md-3"><i class="fa-solid fa-headset"></i><h6>SUPPORT 24/7</h6><p>Contact us 24 hours a day,<br>7 days a week</p></div>
+<div class="col-md-3"><i class="fa-solid fa-rotate-left"></i><h6>7 DAYS RETURN</h6><p>Simply return it within 7 days<br>for an exchange</p></div>
+<div class="col-md-3"><i class="fa-solid fa-lock"></i><h6>100% PAYMENT SECURE</h6><p>We ensure secure payment<br>with PEV</p></div>
+</div>
+</div>
+</section>
+
+<footer class="footer">
+<div class="container">
+<div class="row">
+
+<div class="col-md-3 mb-4">
+<p><i class="fa-solid fa-location-dot me-2"></i>Near Lucky Textile, Karachi.</p>
+<p><i class="fa-solid fa-envelope me-2"></i>glose&grace80@gmail.com</p>
+<p><i class="fa-solid fa-phone me-2"></i>+92 317 7575701</p>
+
+<div class="social-icons mt-3">
+<a href="https://www.facebook.com/login" target="_blank"><i class="fab fa-facebook-f"></i></a>
+<a href="https://www.instagram.com/accounts/login/" target="_blank"><i class="fab fa-instagram"></i></a>
+<a href="https://twitter.com/login" target="_blank"><i class="fab fa-twitter"></i></a>
+<a href="https://www.threads.net/login" target="_blank"><i class="fab fa-threads"></i></a>
+<a href="https://www.tiktok.com/login" target="_blank"><i class="fab fa-tiktok"></i></a>
+<a href="https://www.pinterest.com/login/" target="_blank"><i class="fab fa-pinterest"></i></a>
+</div>
+</div>
+
+<div class="col-md-3 mb-4">
+<h6>POLICIES</h6>
+<ul>
+<li><a href="#">Privacy Policy</a></li>
+<li><a href="#">Refund Policy</a></li>
+<li><a href="#">Shipping Policy</a></li>
+<li><a href="#">Return & Exchange Policy</a></li>
+</ul>
+</div>
+
+<div class="col-md-3 mb-4">
+<h6>INFORMATION</h6>
+<ul>
+<li><a href="#">Contact Us</a></li>
+<li><a href="#">About SS Collection</a></li>
+<li><a href="#">Terms & Conditions</a></li>
+</ul>
+</div>
+
+<div class="col-md-3 mb-4">
+<h6>Newsletter Signup</h6>
+<p>Subscribe to our newsletter and get 10% off your first purchase</p>
+
+<div class="search-box">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input type="text" id="searchInput" placeholder="Search...">
+</div>
+
+</div>
+</div>
+</div>
+</footer>
+
+<div class="copyright">
+Copyright © 2026 Gloss & Grace – Developed by Aptech batch no 2510G1
+</div>
+
+<a href="https://wa.me/923177575701" target="_blank" class="whatsapp">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+const pages = {
+  "home":"index.html",
+  "hair loss":"hair therapy.html",
+  "graying":"greyinghair.html",
+  "hair growth":"hair-therapy.html",
+  "premature baldness":"premature.html",
+  "remedies":"#remedies",
+  "equipments":"#equipments",
+  "products":"#products",
+  "latest":"#latest",
+  "contact":"contact us.html",
+  "about":"e project copy/e project/aboutus.html",
+  "shipment":"#shipment"
+};
+
+document.getElementById("searchInput").addEventListener("keydown", function(e){
+  if(e.key === "Enter"){
+    e.preventDefault();
+
+    let value = this.value.toLowerCase().trim();
+
+    // اگر user direct URL ڈالے
+    if(value.startsWith("http://") || value.startsWith("https://")){
+      window.location.href = value;
+      return;
+    }
+
+    // اگر .html لکھا ہو
+    if(value.endsWith(".html")){
+      window.location.href = value;
+      return;
+    }
+
+    // exact match
+    if(pages[value]){
+      window.location.href = pages[value];
+      return;
+    }
+
+    // partial match search
+    for(let key in pages){
+      if(key.includes(value)){
+        window.location.href = pages[key];
+        return;
+      }
+    }
+
+    alert("Page not found");
+  }
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

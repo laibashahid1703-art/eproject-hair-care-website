@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gloss & Grace | Delivery Method</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body{
+    background:#111;
+    font-family:'Segoe UI',sans-serif;
+    color:#f3ead7;
+}
+
+.container-box{
+    max-width:750px;
+    margin:50px auto;
+    background:#1a1a1a;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 0 25px rgba(198,164,76,0.2);
+    animation:fadeIn 1s ease;
+}
+
+
+.brand{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.brand h2{
+    color:#c6a44c;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.brand small{
+    letter-spacing:3px;
+    color:#f3ead7;
+}
+
+.brand i{
+    color:#c6a44c;
+}
+
+
+
+.form-control, .form-select{
+    background:#f3ead7;
+    border:1px solid #c6a44c;
+    transition:0.4s;
+}
+
+.form-control:hover, .form-select:hover{
+    box-shadow:0 0 10px #c6a44c;
+}
+
+.form-control:focus, .form-select:focus{
+    border-color:#c6a44c;
+    box-shadow:0 0 15px #c6a44c;
+}
+
+
+.form-check-input:checked{
+    background-color:#c6a44c;
+    border-color:#c6a44c;
+}
+
+
+.btn-theme{
+    background:#c6a44c;
+    color:#000;
+    font-weight:bold;
+    transition:0.4s;
+}
+
+.btn-theme:hover{
+    background:#000;
+    color:#c6a44c;
+    border:1px solid #c6a44c;
+    transform:scale(1.05);
+}
+
+
+.error{
+    font-size:13px;
+    color:#ff4d4d;
+}
+
+
+.social-icon{
+    font-size:22px;
+    margin:0 10px;
+    color:#f3ead7;
+    transition:0.4s;
+}
+
+.social-icon:hover{
+    color:#c6a44c;
+    transform:scale(1.3);
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+
+
+.map-wrapper{
+    position:relative;
+    height:100%;
+    min-height:100%;
+}
+
+.map-wrapper iframe{
+    width:100%;
+    height:100%;
+    border:0;
+    filter:grayscale(60%);
+    transition:0.5s ease;
+}
+
+.map-wrapper:hover iframe{
+    filter:grayscale(0%);
+    transform:scale(1.02);
+}
+
+.map-overlay{
+    position:absolute;
+    top:30px;
+    left:30px;
+    background:rgba(0,0,0,0.85);
+    padding:20px;
+    border-radius:10px;
+    border:1px solid #c6a44c;
+    color:#c6a44c;
+    z-index:10;
+    transition:0.4s;
+}
+
+.map-overlay:hover{
+    background:#c6a44c;
+    color:#000;
+    transform:scale(1.05);
+}
+
+@media(max-width:991px){
+    .map-wrapper{
+        height:500px;
+    }
+}
+
+</style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg" style="padding:10px 20px;" >
+<div class="container-fluid" style="display:flex; align-items:center;"><img src="logo.PNG" style="height:40px; width:40px; border: 5px; object-fit:cover; margin-right:10px;">
+
+   <a class="navbar-brand" href="index.html"
+       style="font-size:28px; font-weight:600; margin:0;">
+       Gloss & Grace
+    </a>
+<!-- <a class="navbar-brand" href="#"></i>Gloss & Grace</a> -->
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="nav">
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+
+<li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Treatments</a>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="hair therapy.html">Hair Loss</a></li>
+    <li><a class="dropdown-item" href="greyinghair.html">Graying</a></li>
+    <li><a class="dropdown-item" href="hair-therapy.html">Hair Growth Therapy</a></li>
+    <li><a class="dropdown-item" href="premature.html">Premature Baldness</a></li>
+  </ul>
+</li>
+
+<li class="nav-item"><a class="nav-link" href="remedies.html">Home Remedies</a></li>
+<li class="nav-item"><a class="nav-link" href="equipments.html">Equipments</a></li>
+<li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+<li class="nav-item"><a class="nav-link" href="latest-development.html">Latest</a></li>
+<li class="nav-item"><a class="nav-link" href="contact us.html">Contact us</a></li>
+<li class="nav-item"><a class="nav-link" href="aboutus.html">About us</a></li>
+<li class="nav-item"><a class="nav-link" href="shipment.html">Shipment</a></li>
+<li class="nav-item"><a class="nav-link" href="delivery method.html">Delivery</a></li>
+
+</ul>
+</div>
+</div>
+</nav>
+
+<div class="container-fluid">
+<div class="row align-items-stretch min-vh-100">
+
+
+<div class="col-lg-6 d-flex justify-content-center">
+<div class="container-box w-100 my-4">
+
+<div class="brand">
+    <i class="fa-solid fa-spa fa-2x"></i>
+    <h2>Gloss & Grace <i class="fa-solid fa-truck-fast"></i></h2>
+    <small>DELIVERY METHOD</small>
+</div>
+
+<form id="deliveryForm">
+
+<h5>Contact</h5>
+<div class="mb-3">
+<input type="email" id="email" class="form-control" placeholder="Email">
+<div id="emailError" class="error"></div>
+</div>
+
+<h5>Delivery</h5>
+
+<div class="mb-3">
+<select id="country" class="form-select">
+<option value="">Country/Region</option>
+<option selected>Pakistan</option>
+<option>UAE</option>
+<option>UK</option>
+</select>
+<div id="countryError" class="error"></div>
+</div>
+
+<div class="row">
+<div class="col-md-6 mb-3">
+<input type="text" id="firstName" class="form-control" placeholder="First name">
+</div>
+<div class="col-md-6 mb-3">
+<input type="text" id="lastName" class="form-control" placeholder="Last name">
+<div id="lastNameError" class="error"></div>
+</div>
+</div>
+
+<div class="mb-3">
+<input type="text" id="address" class="form-control" placeholder="Address">
+<div id="addressError" class="error"></div>
+</div>
+
+<div class="mb-3">
+<input type="text" class="form-control" placeholder="Apartment, suite, etc (optional)">
+</div>
+
+<div class="row">
+<div class="col-md-6 mb-3">
+<input type="text" id="city" class="form-control" placeholder="City">
+<div id="cityError" class="error"></div>
+</div>
+<div class="col-md-6 mb-3">
+<input type="text" class="form-control" placeholder="Postal code (optional)">
+</div>
+</div>
+
+<div class="mb-3">
+<input type="text" id="phone" class="form-control" placeholder="Phone">
+<div id="phoneError" class="error"></div>
+</div>
+
+<div class="form-check mb-3">
+<input class="form-check-input" type="checkbox">
+<label class="form-check-label">Save this information for next time</label>
+</div>
+
+<button type="submit" class="btn btn-theme w-100">
+Continue to Payment
+</button>
+
+</form>
+
+<hr class="my-4">
+
+<div class="text-center">
+<a href="https://instagram.com" target="_blank" class="social-icon">
+<i class="fa-brands fa-instagram"></i>
+</a>
+<a href="https://twitter.com" target="_blank" class="social-icon">
+<i class="fa-brands fa-twitter"></i>
+</a>
+</div>
+
+</div>
+</div>
+
+<!-- RIGHT SIDE MAP -->
+<div class="col-lg-6 p-0 d-flex">
+<div class="map-wrapper w-100">
+
+<div class="map-overlay">
+<h4>Visit Our Karachi Salon</h4>
+<p>GLOSS AND GRACE – Clifton, Karachi</p>
+</div>
+
+<iframe
+src="https://maps.google.com/maps?q=Toni%20and%20Guy%20Clifton%20Karachi&t=&z=14&ie=UTF8&iwloc=&output=embed"
+loading="lazy">
+</iframe>
+
+</div>
+</div>
+
+</div>
+</div>
+
+
+<div class="modal fade" id="successModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="background:#1a1a1a; border:1px solid #c6a44c;">
+      <div class="modal-body text-center p-5 text-light">
+        <i class="fa-solid fa-circle-check fa-3x mb-3" style="color:#c6a44c;"></i>
+        <h4 class="mb-3">Transaction Status</h4>
+        <p id="modalMessage"></p>
+        <button class="btn btn-theme mt-3" data-bs-dismiss="modal">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+let form=document.getElementById("deliveryForm");
+
+email.oninput=()=>emailError.innerText=
+!email.value.includes("@")?"Enter valid email":"";
+
+lastName.oninput=()=>lastNameError.innerText=
+lastName.value.length<2?"Last name required":"";
+
+address.oninput=()=>addressError.innerText=
+address.value.length<5?"Enter valid address":"";
+
+city.oninput=()=>cityError.innerText=
+city.value.length<2?"Enter valid city":"";
+
+phone.oninput=()=>phoneError.innerText=
+phone.value.length<11?"Enter valid phone number":"";
+
+form.addEventListener("submit",function(e){
+e.preventDefault();
+
+let modal = new bootstrap.Modal(document.getElementById('successModal'));
+
+if(
+email.value.includes("@") &&
+lastName.value.length>=2 &&
+address.value.length>=5 &&
+city.value.length>=2 &&
+phone.value.length>=11 &&
+country.value!=""
+){
+    
+let tracking="GG-DEL-"+Math.floor(100000+Math.random()*900000);
+
+document.getElementById("modalMessage").innerHTML=
+"Transaction Successful!<br>Delivery Tracking Code: <b>"+tracking+"</b>";
+
+modal.show();
+
+}else{
+
+document.getElementById("modalMessage").innerHTML=
+"Please complete all required fields correctly.";
+
+modal.show();
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

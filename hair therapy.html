@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Tresses | Advanced Hair Clinic</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+    html, body{
+    margin:0;
+    padding:0;
+    height:100%;
+    font-family:'Segoe UI',sans-serif;
+    background:#0f0f0f;
+    color:#f3ead7;
+}
+
+
+:root{ --gold:#d4af37; }
+body{ font-family:'Poppins',sans-serif; background:#000; color:#fff; }
+.top-header{ background:#111; color:var(--gold); padding:8px 0; text-align:center; }
+
+.navbar{ background:#000; padding:15px 0; }
+.navbar-brand{ font-family:'Playfair Display',serif; color:var(--gold)!important; font-size:26px; }
+.nav-link{ color:#fff!important; margin-left:20px; }
+.nav-link:hover{ color:var(--gold)!important; }
+
+.navbar .dropdown-menu { background:#111; border:1px solid var(--gold); }
+.navbar .dropdown-item { color:#fff; }
+.navbar .dropdown-item:hover{ background-color:var(--gold); color:#000; }
+.main-container{
+    display:flex;
+    min-height:100vh;
+}
+
+/* ===== NAVBAR GLOBAL FONT ===== */
+.navbar,
+.navbar *{
+    font-family:'Poppins',sans-serif !important;
+}
+
+/* ===== NAV LINKS ===== */
+.nav-link{
+    color:#d4af37 !important;
+    font-size:15px;
+    font-weight:500;
+    letter-spacing:.5px;
+    transition:.3s;
+}
+
+/* shimmer hover effect */
+.nav-link:hover{
+    color:#fff !important;
+    text-shadow:
+        0 0 5px #d4af37,
+        0 0 12px #d4af37,
+        0 0 18px #d4af37;
+}
+
+/* ===== DROPDOWN BOX ===== */
+.navbar .dropdown-menu{
+    background:#000 !important;
+    border:1px solid #d4af37 !important;
+    border-radius:12px;
+    padding:8px;
+    box-shadow:0 0 15px rgba(212,175,55,.35);
+    animation:dropdownFade .3s ease;
+}
+
+/* dropdown animation */
+@keyframes dropdownFade{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* ===== DROPDOWN LINKS ===== */
+.navbar .dropdown-item{
+    color:#d4af37 !important;
+    font-size:14px;
+    border-radius:8px;
+    transition:.3s;
+}
+
+/* hover effect */
+.navbar .dropdown-item:hover{
+    background:#d4af37 !important;
+    color:#000 !important;
+    box-shadow:0 0 10px rgba(212,175,55,.7);
+}
+
+/* ===== DROPDOWN TOGGLE ICON ===== */
+.dropdown-toggle::after{
+    filter:brightness(0) saturate(100%) invert(77%) sepia(38%) saturate(519%) hue-rotate(5deg) brightness(96%) contrast(88%);
+}
+:root{
+    --gold:#D4AF37;
+    --black:#050505;
+    --matte:#121212;
+    --glow:rgba(212,175,55,0.4);
+}
+
+body,html{
+    margin:0;
+    padding:0;
+    background:var(--black);
+    color:#fff;
+    font-family:'Poppins',sans-serif;
+}
+
+.page-section{display:none;min-height:100vh;padding-top:80px;animation:fade 0.6s}
+.active-section{display:block}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+.navbar{
+    background:rgba(0,0,0,0.9);
+    border-bottom:1px solid var(--gold);
+    backdrop-filter:blur(10px);
+}
+.navbar-brand{
+    font-family:'Playfair Display';
+    color:var(--gold)!important;
+}
+.nav-link{
+    color:#fff!important;
+    margin:0 10px;
+    cursor:pointer;
+}
+.nav-link.active,
+.nav-link:hover{color:var(--gold)!important}
+
+#bg-video{
+    position:fixed;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-1;
+    opacity:0.5;
+    filter:brightness(40%);
+}
+
+.hero{
+    height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+.hero h1{
+    font-family:'Playfair Display';
+    color:var(--gold);
+    font-size:clamp(2.5rem,8vw,4.5rem);
+}
+
+.section-title{
+    font-family:'Playfair Display';
+    color:var(--gold);
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.treatment-card{
+    background:var(--matte);
+    border:1px solid #333;
+    border-radius:15px;
+    overflow:hidden;
+    transition:0.4s;
+    cursor:pointer;
+}
+.treatment-card:hover{
+    border-color:var(--gold);
+    transform:translateY(-10px);
+    box-shadow:0 10px 30px var(--glow);
+}
+.treatment-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+.card-body-custom{
+    padding:20px;
+    text-align:center;
+}
+.card-body-custom h5{
+    color:var(--gold);
+    font-family:'Playfair Display';
+}
+
+.modal-content{
+    background:#0a0a0a;
+    border:1px solid var(--gold);
+    border-radius:20px;
+}
+.modal-body{
+    display:flex;
+    height:500px;
+    padding:0;
+}
+.m-left{width:45%}
+.m-left img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.m-right{
+    width:55%;
+    padding:40px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+.gold-label{
+    color:var(--gold);
+    font-size:0.9rem;
+    text-transform:uppercase;
+}
+
+.v-card{
+    aspect-ratio:9/16;
+    background:#111;
+    border:1px solid #333;
+    border-radius:15px;
+    overflow:hidden;
+    transition:0.4s;
+}
+.v-card:hover{
+    border-color:var(--gold);
+    transform:scale(1.02);
+}
+.v-card video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+@media(max-width:768px){
+    .modal-body{flex-direction:column;height:auto}
+    .m-left,.m-right{width:100%}
+}
+
+html, body {
+  height: 100%;
+  background: #000;
+  font-family: Arial, sans-serif;
+  color: #d2b48c;
+  overflow-x: hidden;
+}
+
+.features {
+  background: black;
+  border-bottom: 1px solid goldenrod;
+  padding: 40px 0;
+  text-align: center;
+}
+.features i {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: goldenrod;
+  transition: 0.3s;
+}
+.features h6 {
+  color: #fff;
+  font-weight: bold;
+}
+.features p {
+  font-size: 14px;
+  color: #d2b48c;
+}
+.features .col-md-3:hover i {
+  color: gold;
+  transform: translateY(-5px);
+}
+
+.footer {
+  background: #000;
+  border-top: 1px solid gold;
+  padding: 50px 0;
+}
+.footer h6 {
+  color: gold;
+  margin-bottom: 15px;
+}
+.footer ul {
+  list-style: none;
+  padding: 0;
+}
+.footer ul li {
+  margin-bottom: 8px;
+}
+.footer ul li a {
+  color: #d2b48c;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.footer ul li a:hover {
+  color: #42361a;
+  padding-left: 5px;
+}
+
+.social-icons i {
+  margin-right: 12px;
+  color: #C6A75E;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.social-icons i:hover {
+  color: #E0C27A;
+  transform: scale(1.1);
+}
+
+.search-box {
+  position: relative;
+  max-width: 250px;
+}
+.search-box i {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: gold;
+}
+.search-box input {
+  width: 100%;
+  padding: 10px 12px 10px 38px;
+  background: #111;
+  border: 1px solid #C6A75E;
+  border-radius: 30px;
+  color: #fff;
+  outline: none;
+}
+
+.copyright {
+  background: #0d0d0d;
+  text-align: center;
+  padding: 12px 0;
+  color: #C6A75E;
+  font-size: 14px;
+}
+
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: #000;
+  color: #C6A75E;
+  padding: 12px 15px;
+  border-radius: 50%;
+  border: 1px solid #C6A75E;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+.whatsapp:hover {
+  background: #C6A75E;
+  color: #000;
+  box-shadow: 0 0 15px rgba(204, 186, 143, 0.6);
+}
+</style>
+</head>
+<body>
+
+     <div class="top-header text-center">Luxury Hair Studio, Karachi</div>
+
+
+  
+ <nav class="navbar navbar-expand-lg" style="padding:10px 20px;" >
+<div class="container-fluid" style="display:flex; align-items:center;"><img src="logo.PNG" style="height:40px; width:40px; border: 5px; object-fit:cover; margin-right:10px;">
+
+   <a class="navbar-brand" href="index.html"
+       style="font-size:28px; font-weight:600; margin:0;">
+       Gloss & Grace
+    </a>
+<!-- <a class="navbar-brand" href="#"></i>Gloss & Grace</a> -->
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="nav">
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+
+<li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Treatments</a>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="hair therapy.html">Hair Loss</a></li>
+    <li><a class="dropdown-item" href="greyinghair.html">Graying</a></li>
+    <li><a class="dropdown-item" href="hair-therapy.html">Hair Growth Therapy</a></li>
+    <li><a class="dropdown-item" href="premature.html">Premature Baldness</a></li>
+  </ul>
+</li>
+
+<li class="nav-item"><a class="nav-link" href="remedies.html">Home Remedies</a></li>
+<li class="nav-item"><a class="nav-link" href="equipments.html">Equipments</a></li>
+<li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+<li class="nav-item"><a class="nav-link" href="latest-development.html">Latest</a></li>
+<li class="nav-item"><a class="nav-link" href="contact us.html">Contact us</a></li>
+<li class="nav-item"><a class="nav-link" href="aboutus.html">About us</a></li>
+<li class="nav-item"><a class="nav-link" href="shipment.html">Shipment</a></li>
+<li class="nav-item"><a class="nav-link" href="delivery method.html">Delivery</a></li>
+
+</ul>
+</div>
+</div>
+</nav>
+
+
+<video autoplay muted loop id="bg-video">
+<source src="https://assets.mixkit.co/videos/preview/mixkit-beautiful-woman-washing-her-hair-in-a-spa-4113-large.mp4" type="video/mp4">
+</video>
+
+<nav class="navbar navbar-expand-lg fixed-top">
+<div class="container">
+
+<a class="nav-link active" onclick="navigate('home')">HOME</a>
+<a class="nav-link" onclick="navigate('treatments')">TREATMENTS</a>
+<a class="nav-link" onclick="navigate('tutorials')">TUTORIALS</a>
+</div>
+</div>
+</nav>
+
+<section id="home" class="page-section active-section">
+<div class="hero">
+<div>
+<h1>Advanced Hair <br> Growth Solutions</h1>
+<p style="letter-spacing:3px;color:#ccc;">DIAGNOSIS • THERAPY • RESULTS</p>
+<button onclick="navigate('treatments')" class="btn btn-outline-warning mt-4 px-5 py-3 rounded-0">VIEW CLINIC SERVICES</button>
+</div>
+</div>
+</section>
+
+<section id="treatments" class="page-section">
+<div class="container py-5">
+<h2 class="section-title">Specialized Hair Treatments</h2>
+<div class="row g-4 justify-content-center" id="treatment-grid"></div>
+</div>
+</section>
+
+<section id="tutorials" class="page-section">
+<div class="container py-5">
+<h2 class="section-title">Clinic Process Tutorials</h2>
+<div class="row g-4">
+<div class="col-lg-3 col-md-6"><div class="v-card"><video autoplay muted loop playsinline><source src="vedio1.mp4" type="video/mp4"></video></div></div>
+<div class="col-lg-3 col-md-6"><div class="v-card"><video autoplay muted loop playsinline><source src="vedio2.mp4" type="video/mp4"></video></div></div>
+<div class="col-lg-3 col-md-6"><div class="v-card"><video autoplay muted loop playsinline><source src="vedio3.mp4" type="video/mp4"></video></div></div>
+<div class="col-lg-3 col-md-6"><div class="v-card"><video autoplay muted loop playsinline><source src="vedio4.mp4" type="video/mp4"></video></div></div>
+</div>
+</div>
+</section>
+
+<section class="features py-4">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-md-3">
+        <i class="fa-solid fa-truck"></i>
+        <h6>SHIPPING</h6>
+        <p>Free shipping order above<br>10,000 PKR</p>
+      </div>
+      <div class="col-md-3">
+        <i class="fa-solid fa-headset"></i>
+        <h6>SUPPORT 24/7</h6>
+        <p>Contact us 24 hours a day,<br>7 days a week</p>
+      </div>
+      <div class="col-md-3">
+        <i class="fa-solid fa-rotate-left"></i>
+        <h6>7 DAYS RETURN</h6>
+        <p>Simply return it within 7 days<br>for an exchange</p>
+      </div>
+      <div class="col-md-3">
+        <i class="fa-solid fa-lock"></i>
+        <h6>100% PAYMENT SECURE</h6>
+        <p>We ensure secure payment<br>with PEV</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-3 mb-4">
+        <p><i class="fa-solid fa-location-dot me-2"></i>Near Lucky Textile, Karachi.</p>
+        <p><i class="fa-solid fa-envelope me-2"></i>glose&grace80@gmail.com</p>
+        <p><i class="fa-solid fa-phone me-2"></i>+92 317 7575701</p>
+
+        <div class="social-icons mt-3">
+
+          <a href="https://www.facebook.com/login" target="_blank">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+
+          <a href="https://www.instagram.com/accounts/login/" target="_blank">
+            <i class="fab fa-instagram"></i>
+          </a>
+
+          <a href="https://twitter.com/login" target="_blank">
+            <i class="fab fa-twitter"></i>
+          </a>
+
+          <a href="https://www.threads.net/login" target="_blank">
+            <i class="fab fa-threads"></i>
+          </a>
+
+          <a href="https://www.tiktok.com/login" target="_blank">
+            <i class="fab fa-tiktok"></i>
+          </a>
+
+          <a href="https://www.pinterest.com/login/" target="_blank">
+            <i class="fab fa-pinterest"></i>
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h6>POLICIES</h6>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Refund Policy</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Return & Exchange Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h6>INFORMATION</h6>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">About SS Collection</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h6>Newsletter Signup</h6>
+      
+        <p>Subscribe to our newsletter and get 10% off your first purchase</p>
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Search..." />
+        </div>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+<div class="copyright">
+  Copyright © 2026 Gloss & Grace – Developed by Aptech batch no 2510G1
+</div>
+
+<a href="https://wa.me/923177575701" target="_blank" class="whatsapp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+
+
+<div id="modal-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const services=[
+{id:1,t:"PRP Therapy",cat:"Advanced Hair Growth",img:"therapy1.jpg",s:"Extraction of Platelet-Rich Plasma from patient's blood.",u:"Injected into scalp to stimulate hair follicles naturally."},
+{id:2,t:"GFC Therapy",cat:"Growth Factor Concentrate",img:"therapy2.jpg",s:"Concentrated growth factors prepared from patient's blood.",u:"Highly effective for targeted hair density improvement."},
+{id:3,t:"Mesotherapy",cat:"Nutritional Therapy",img:"https://images.unsplash.com/photo-1616391182219-e080b4d1043a?q=80&w=400",s:"Vitamins cocktail injected into scalp.",u:"Stops hair fall and improves scalp nourishment."},
+{id:4,t:"Hair Transplant",cat:"Surgical Procedure",img:"https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=400",s:"FUE/FUT method to relocate healthy follicles.",u:"Permanent solution for baldness."},
+{id:5,t:"Laser Therapy",cat:"Low Level Laser",img:"p2.jpg",s:"Cold laser light therapy for scalp stimulation.",u:"Improves blood circulation and follicle strength."},
+{id:6,t:"Scalp Detox",cat:"Deep Cleansing",img:"p1.jpg",s:"Removal of toxins and buildup from scalp.",u:"Creates healthy environment for hair growth."},
+{id:7,t:"Stem Cell Therapy",cat:"Regenerative Treatment",img:"https://images.unsplash.com/photo-1579154204601-01588f351e67?q=80&w=400",s:"Advanced regenerative cell therapy.",u:"Activates dormant follicles and boosts density."}
+];
+
+const grid=document.getElementById('treatment-grid');
+const modalContainer=document.getElementById('modal-container');
+
+services.forEach(item=>{
+grid.innerHTML+=`
+<div class="col-lg-3 col-md-4 col-sm-6">
+<div class="treatment-card" data-bs-toggle="modal" data-bs-target="#m${item.id}">
+<img src="${item.img}">
+<div class="card-body-custom">
+<span class="gold-label">${item.cat}</span>
+<h5>${item.t}</h5>
+</div>
+</div>
+</div>`;
+
+modalContainer.innerHTML+=`
+<div class="modal fade" id="m${item.id}" tabindex="-1">
+<div class="modal-dialog modal-lg modal-dialog-centered">
+<div class="modal-content">
+<div class="modal-body">
+<div class="m-left"><img src="${item.img}"></div>
+<div class="m-right">
+<span class="gold-label">${item.cat}</span>
+<h2 class="mb-3">${item.t}</h2>
+<p><b class="text-warning">Procedure:</b><br>${item.s}</p>
+<p><b class="text-warning">Goal:</b><br>${item.u}</p>
+<button class="btn btn-outline-warning mt-3" data-bs-dismiss="modal">Close</button>
+</div>
+</div>
+</div>
+</div>
+</div>`;
+});
+
+function navigate(id){
+document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('active-section'));
+document.getElementById(id).classList.add('active-section');
+document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>

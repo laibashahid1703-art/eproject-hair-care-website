@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hair Equipments</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+
+<style>
+:root{
+  --bg-main:#0b0b0b;
+  --card-bg:#111;
+  --gold:#d4af37;
+  --text:#cfcfcf;
+}
+
+body{
+  background:var(--bg-main);
+  color:var(--text);
+  font-family:Arial, sans-serif;
+}
+
+.section{ padding:80px 0; }
+
+h2{
+  color:var(--gold);
+  text-align:center;
+  margin-bottom:50px;
+}
+
+.equip-card{
+  background:var(--card-bg);
+  border:1px solid #222;
+  border-radius:12px;
+  padding:20px;
+  text-align:center;
+  transition:0.4s ease;
+  height:100%;
+}
+
+.equip-card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 15px 30px rgba(212,175,55,0.35);
+  border-color:var(--gold);
+}
+
+.equip-card img{
+  width:100%;
+  height:180px; /* fixed height for all cards */
+  object-fit:cover;
+  border-radius:10px;
+  margin-bottom:15px;
+}
+
+.view-btn, .compare-btn{
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  padding:8px 18px;
+  border-radius:25px;
+  transition:0.4s;
+  margin-top:5px;
+}
+
+.view-btn:hover, .compare-btn:hover{
+  background:var(--gold);
+  color:black;
+  box-shadow:0 0 15px var(--gold);
+}
+
+.modal-content{
+  background:#111;
+  border:1px solid var(--gold);
+  border-radius:15px;
+}
+
+.modal-title{
+  color:var(--gold);
+  font-weight:bold;
+}
+
+.modal-img{
+  width:100%;
+  height:220px;
+  object-fit:contain; /* fixed to contain image without cropping */
+  border-radius:10px;
+  margin-bottom:15px;
+}
+
+.modal-body p{
+  opacity:0;
+  transform:translateX(-30px);
+  animation:slideIn 0.6s forwards;
+}
+
+.modal-body p:nth-child(2){ animation-delay:0.2s;}
+.modal-body p:nth-child(3){ animation-delay:0.4s;}
+.modal-body p:nth-child(4){ animation-delay:0.6s;}
+.modal-body p:nth-child(5){ animation-delay:0.8s;}
+.modal-body p:nth-child(6){ animation-delay:1s;}
+.modal-body p:nth-child(7){ animation-delay:1.2s;}
+
+@keyframes slideIn{
+  to{
+    opacity:1;
+    transform:translateX(0);
+  }
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:15px;
+  color:var(--text);
+}
+table th, table td{
+  border:1px solid #444;
+  padding:8px;
+  text-align:center;
+}
+table th{
+  background:var(--gold);
+  color:black;
+}
+
+html, body{
+    margin:0;
+    padding:0;
+    height:100%;
+    font-family:'Segoe UI',sans-serif;
+    background:#0f0f0f;
+    color:#f3ead7;
+}
+
+
+:root{ --gold:#d4af37; }
+body{ font-family:'Poppins',sans-serif; background:#000; color:#fff; }
+.top-header{ background:#111; color:var(--gold); padding:8px 0; text-align:center; }
+
+.navbar{ background:#000; padding:15px 0; }
+.navbar-brand{ font-family:'Playfair Display',serif; color:var(--gold)!important; font-size:26px; }
+.nav-link{ color:#fff!important; margin-left:20px; }
+.nav-link:hover{ color:var(--gold)!important; }
+
+.navbar .dropdown-menu { background:#111; border:1px solid var(--gold); }
+.navbar .dropdown-item { color:#fff; }
+.navbar .dropdown-item:hover{ background-color:var(--gold); color:#000; }
+.main-container{
+    display:flex;
+    min-height:100vh;
+}
+
+/* ===== NAVBAR GLOBAL FONT ===== */
+.navbar,
+.navbar *{
+    font-family:'Poppins',sans-serif !important;
+}
+
+/* ===== NAV LINKS ===== */
+.nav-link{
+    color:#d4af37 !important;
+    font-size:15px;
+    font-weight:500;
+    letter-spacing:.5px;
+    transition:.3s;
+}
+
+/* shimmer hover effect */
+.nav-link:hover{
+    color:#fff !important;
+    text-shadow:
+        0 0 5px #d4af37,
+        0 0 12px #d4af37,
+        0 0 18px #d4af37;
+}
+
+/* ===== DROPDOWN BOX ===== */
+.navbar .dropdown-menu{
+    background:#000 !important;
+    border:1px solid #d4af37 !important;
+    border-radius:12px;
+    padding:8px;
+    box-shadow:0 0 15px rgba(212,175,55,.35);
+    animation:dropdownFade .3s ease;
+}
+
+/* dropdown animation */
+@keyframes dropdownFade{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* ===== DROPDOWN LINKS ===== */
+.navbar .dropdown-item{
+    color:#d4af37 !important;
+    font-size:14px;
+    border-radius:8px;
+    transition:.3s;
+}
+
+/* hover effect */
+.navbar .dropdown-item:hover{
+    background:#d4af37 !important;
+    color:#000 !important;
+    box-shadow:0 0 10px rgba(212,175,55,.7);
+}
+
+/* ===== DROPDOWN TOGGLE ICON ===== */
+.dropdown-toggle::after{
+    filter:brightness(0) saturate(100%) invert(77%) sepia(38%) saturate(519%) hue-rotate(5deg) brightness(96%) contrast(88%);
+}
+
+
+:root {
+  --bg-main:#0b0b0b;
+  --card-bg:#111;
+  --gold:#d4af37;
+  --text:#cfcfcf;
+}
+
+html, body {
+  height: 100%;
+  background: #000;
+  font-family: Arial, sans-serif;
+  color: #d2b48c;
+  overflow-x: hidden;
+}
+
+.features {
+  background: black;
+  border-bottom: 1px solid goldenrod;
+  padding: 40px 0;
+  text-align: center;
+}
+.features i {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: goldenrod;
+  transition: 0.3s;
+}
+.features h6 {
+  color: #fff;
+  font-weight: bold;
+}
+.features p {
+  font-size: 14px;
+  color: #d2b48c;
+}
+.features .col-md-3:hover i {
+  color: gold;
+  transform: translateY(-5px);
+}
+
+.footer {
+  background: #000;
+  border-top: 1px solid gold;
+  padding: 50px 0;
+}
+.footer h6 {
+  color: gold;
+  margin-bottom: 15px;
+}
+.footer ul {
+  list-style: none;
+  padding: 0;
+}
+.footer ul li {
+  margin-bottom: 8px;
+}
+.footer ul li a {
+  color: #d2b48c;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.footer ul li a:hover {
+  color: #42361a;
+  padding-left: 5px;
+}
+
+.social-icons i {
+  margin-right: 12px;
+  color: #C6A75E;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.social-icons i:hover {
+  color: #E0C27A;
+  transform: scale(1.1);
+}
+
+.search-box {
+  position: relative;
+  max-width: 250px;
+}
+.search-box i {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: gold;
+}
+.search-box input {
+  width: 100%;
+  padding: 10px 12px 10px 38px;
+  background: #111;
+  border: 1px solid #C6A75E;
+  border-radius: 30px;
+  color: #fff;
+  outline: none;
+}
+
+.copyright {
+  background: #0d0d0d;
+  text-align: center;
+  padding: 12px 0;
+  color: #C6A75E;
+  font-size: 14px;
+}
+
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: #000;
+  color: #C6A75E;
+  padding: 12px 15px;
+  border-radius: 50%;
+  border: 1px solid #C6A75E;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+.whatsapp:hover {
+  background: #C6A75E;
+  color: #000;
+  box-shadow: 0 0 15px rgba(204, 186, 143, 0.6);
+}
+</style>
+</head>
+
+<body>
+
+  <div class="top-header text-center">Luxury Hair Studio, Karachi</div>
+
+
+  
+  <nav class="navbar navbar-expand-lg" style="padding:10px 20px;" >
+<div class="container-fluid" style="display:flex; align-items:center;"><img src="logo.PNG" style="height:40px; width:40px; border: 5px; object-fit:cover; margin-right:10px;">
+
+   <a class="navbar-brand" href="index.html"
+       style="font-size:28px; font-weight:600; margin:0;">
+       Gloss & Grace
+    </a>
+<!-- <a class="navbar-brand" href="#"></i>Gloss & Grace</a> -->
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="nav">
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+
+<li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Treatments</a>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="hair therapy.html">Hair Loss</a></li>
+    <li><a class="dropdown-item" href="greyinghair.html">Graying</a></li>
+    <li><a class="dropdown-item" href="hair-therapy.html">Hair Growth Therapy</a></li>
+    <li><a class="dropdown-item" href="premature.html">Premature Baldness</a></li>
+  </ul>
+</li>
+
+<li class="nav-item"><a class="nav-link" href="remedies.html">Home Remedies</a></li>
+<li class="nav-item"><a class="nav-link" href="equipments.html">Equipments</a></li>
+<li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+<li class="nav-item"><a class="nav-link" href="latest-development.html">Latest</a></li>
+<li class="nav-item"><a class="nav-link" href="contact us.html">Contact us</a></li>
+<li class="nav-item"><a class="nav-link" href="aboutus.html">About us</a></li>
+<li class="nav-item"><a class="nav-link" href="shipment.html">Shipment</a></li>
+<li class="nav-item"><a class="nav-link" href="delivery method.html">Delivery</a></li>
+
+</ul>
+</div>
+</div>
+</nav>
+
+  
+
+<section class="section">
+<div class="container">
+<h2>Hair Equipments</h2>
+
+<div class="row g-4">
+
+<!-- EQUIPMENT CARDS -->
+<script>
+const equipments = [
+  {name:"Hair Dryer", img:"dryer.png", usage:"Quickly dries hair without damage.", maintenance:"Clean air filter weekly.", brands:["Philips","Dyson","Remington"], manual:"Use medium heat, avoid blocking airflow."},
+  {name:"Hair Straightener", img:"straightner.png", usage:"Smooth and sleek hair effortlessly.", maintenance:"Keep plates clean and dry.", brands:["Remington","Philips","BaByliss"], manual:"Apply heat protection spray, avoid wet hair."},
+  {name:"Hair Steamer", img:"steamer.png", usage:"Deep conditioning and hydration.", maintenance:"Clean water tank regularly.", brands:["InStyler","Conair","Nova"], manual:"Use distilled water. 10-15 min sessions."},
+  {name:"Spa Cap", img:"spa.png", usage:"Enhances absorption of treatments.", maintenance:"Wash after every use.", brands:["Salon Care","Veet","Conair"], manual:"Use with warm towel for better absorption."},
+  {name:"Massager", img:"massager.png", usage:"Stimulates scalp circulation.", maintenance:"Clean with dry cloth.", brands:["Beurer","Nova","Philips"], manual:"Gentle circular motions, 5-10 min daily."},
+  {name:"Spray Bottle", img:"spray.png", usage:"Even mist for hair solutions.", maintenance:"Rinse after every use.", brands:["Conair","Salon Gear","Remington"], manual:"Avoid harsh chemicals inside."},
+  {name:"Curling Iron", img:"iron .png", usage:"Create curls and waves easily.", maintenance:"Clean barrel after cool down.", brands:["Remington","BaByliss","Philips"], manual:"Use heat protection, avoid prolonged contact."},
+  {name:"Hair Clipper", img:"clips.png", usage:"Trim and style hair precisely.", maintenance:"Oil blades regularly.", brands:["Wahl","Panasonic","Nova"], manual:"Adjust guard size as needed."},
+  {name:"Hair Brush Set", img:"brush set.png", usage:"Detangle and style hair gently.", maintenance:"Clean bristles regularly.", brands:["Tangle Teezer","Kent","Remington"], manual:"Use gently to avoid breakage."},
+  {name:"Hair Rollers", img:"roller.png", usage:"Curl and add volume naturally.", maintenance:"Clean with mild soap.", brands:["Conair","Remington","Philips"], manual:"Roll in damp hair, let dry naturally."},
+  {name:"Hot Comb", img:"hot combs.png", usage:"Straighten hair quickly.", maintenance:"Keep clean and dry.", brands:["Revlon","Dafni","BaByliss"], manual:"Use low heat for fine hair."},
+  {name:"Scalp Analyzer", img:"scalp analyzer.png", usage:"Analyze scalp & hair health.", maintenance:"Wipe sensor after use.", brands:["HairMax","MicroscopePro","Nova"], manual:"Follow software instructions carefully."}
+];
+
+document.write(equipments.map((item,i)=>`
+<div class="col-md-3 col-sm-6">
+<div class="equip-card">
+<img src="${item.img}" alt="${item.name}">
+<h5 class="text-warning">${item.name}</h5>
+<button class="view-btn" data-bs-toggle="modal" data-bs-target="#modal${i}">View Details</button>
+</div>
+</div>
+`).join(""));
+</script>
+
+</div>
+</div>
+</section>
+
+<!-- VIEW DETAILS MODALS -->
+<script>
+document.write(equipments.map((item,i)=>`
+<div class="modal fade" id="modal${i}">
+<div class="modal-dialog modal-dialog-centered modal-lg">
+<div class="modal-content">
+<div class="modal-header border-0">
+<h5 class="modal-title">${item.name}</h5>
+<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body text-light">
+<img class="modal-img" src="${item.img}" alt="${item.name}">
+<p><strong>Usage:</strong> ${item.usage}</p>
+<p><strong>Maintenance:</strong> ${item.maintenance}</p>
+<p><strong>Popular Brands:</strong> ${item.brands.join(", ")}</p>
+<p><strong>User Manual:</strong> ${item.manual}</p>
+
+<button class="compare-btn" data-bs-toggle="modal" data-bs-target="#compareModal${i}" data-bs-dismiss="modal">Compare Brands</button>
+
+</div>
+</div>
+</div>
+</div>
+`).join(""));
+</script>
+
+<!-- COMPARE MODALS -->
+<script>
+document.write(equipments.map((item,i)=>`
+<div class="modal fade" id="compareModal${i}">
+<div class="modal-dialog modal-dialog-centered modal-xl">
+<div class="modal-content">
+<div class="modal-header border-0">
+<h5 class="modal-title">Compare Brands - ${item.name}</h5>
+<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body text-light">
+<table>
+<tr>
+<th>Select</th>
+<th>Brand</th>
+<th>Price</th>
+<th>Color</th>
+<th>Stock</th>
+<th>Features</th>
+</tr>
+${item.brands.map(b=>`
+<tr>
+<td><input type="checkbox" class="compare-check"></td>
+<td>${b}</td>
+<td>$${(Math.random()*100+50).toFixed(0)}</td>
+<td>${["Black","Silver","Rose Gold"][Math.floor(Math.random()*3)]}</td>
+<td>${Math.floor(Math.random()*20)+1}</td>
+<td>High quality, Durable</td>
+</tr>
+`).join("")}
+</table>
+<div class="mt-3 text-end">
+<button class="compare-btn" onclick="openAddToCart('${item.name}','${item.img}')">Add to Cart</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+`).join(""));
+</script>
+
+<!-- ADD TO CART MODAL -->
+<div class="modal fade" id="addToCartModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-md">
+    <div class="modal-content" style="background:#111; border:1px solid var(--gold); border-radius:15px;">
+      <div class="modal-header border-0">
+        <h5 class="modal-title text-warning" id="cartProductName">Product</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-light">
+        <div class="row g-3">
+          <div class="col-md-5">
+            <img id="cartProductImg" src="" class="img-fluid rounded" alt="Product" style="object-fit:contain; height:200px;">
+          </div>
+          <div class="col-md-7">
+            <p>
+              <span style="text-decoration:line-through; opacity:0.6;">Rs 7,000</span>
+              <span class="text-danger fw-bold"> Rs 3,099</span>
+              <span class="badge bg-danger">56% OFF</span>
+            </p>
+            <p class="mb-1 fw-bold">Quantity:</p>
+            <div class="d-flex align-items-center mb-3">
+              <button class="btn btn-outline-light btn-sm me-2" onclick="changeQty(-1)">-</button>
+              <input type="text" id="cartQty" value="1" readonly style="width:40px; text-align:center; background:#111; color:#fff; border:1px solid #444; border-radius:5px;">
+              <button class="btn btn-outline-light btn-sm ms-2" onclick="changeQty(1)">+</button>
+            </div>
+            <div class="d-grid gap-2">
+              <button class="btn btn-dark text-light border" onclick="confirmCart()">ADD TO CART</button>
+              <button class="btn btn-secondary text-light">BUY IT NOW</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function openAddToCart(name,img){
+  document.getElementById('cartProductName').innerText = name;
+  document.getElementById('cartProductImg').src = img;
+  document.getElementById('cartQty').value = 1;
+  const cartModal = new bootstrap.Modal(document.getElementById('addToCartModal'));
+  cartModal.show();
+}
+
+function changeQty(val){
+  const qtyInput = document.getElementById('cartQty');
+  let qty = parseInt(qtyInput.value);
+  qty += val;
+  if(qty<1) qty=1;
+  qtyInput.value = qty;
+}
+
+function confirmCart(){
+  const qty = document.getElementById('cartQty').value;
+  const product = document.getElementById('cartProductName').innerText;
+  alert(qty + " x " + product + " added to cart!");
+  const cartModal = bootstrap.Modal.getInstance(document.getElementById('addToCartModal'));
+  cartModal.hide();
+
+  
+}
+</script>
+
+<section class="features py-4">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-md-3">
+        <i class="fa-solid fa-truck"></i>
+        <h6>SHIPPING</h6>
+        <p>Free shipping order above<br>10,000 PKR</p>
+      </div>
+      <div class="col-md-3">
+        <i class="fa-solid fa-headset"></i>
+        <h6>SUPPORT 24/7</h6>
+        <p>Contact us 24 hours a day,<br>7 days a week</p>
+      </div>
+      <div class="col-md-3">
+        <i class="fa-solid fa-rotate-left"></i>
+        <h6>7 DAYS RETURN</h6>
+        <p>Simply return it within 7 days<br>for an exchange</p>
+      </div>
+      <div class="col-md-3">
+        <i class="fa-solid fa-lock"></i>
+        <h6>100% PAYMENT SECURE</h6>
+        <p>We ensure secure payment<br>with PEV</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-3 mb-4">
+        <p><i class="fa-solid fa-location-dot me-2"></i>Near Lucky Textile, Karachi.</p>
+        <p><i class="fa-solid fa-envelope me-2"></i>glose&grace80@gmail.com</p>
+        <p><i class="fa-solid fa-phone me-2"></i>+92 317 7575701</p>
+
+        <div class="social-icons mt-3">
+
+          <a href="https://www.facebook.com/login" target="_blank">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+
+          <a href="https://www.instagram.com/accounts/login/" target="_blank">
+            <i class="fab fa-instagram"></i>
+          </a>
+
+          <a href="https://twitter.com/login" target="_blank">
+            <i class="fab fa-twitter"></i>
+          </a>
+
+          <a href="https://www.threads.net/login" target="_blank">
+            <i class="fab fa-threads"></i>
+          </a>
+
+          <a href="https://www.tiktok.com/login" target="_blank">
+            <i class="fab fa-tiktok"></i>
+          </a>
+
+          <a href="https://www.pinterest.com/login/" target="_blank">
+            <i class="fab fa-pinterest"></i>
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h6>POLICIES</h6>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Refund Policy</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Return & Exchange Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h6>INFORMATION</h6>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">About SS Collection</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h6>Newsletter Signup</h6>
+      
+        <p>Subscribe to our newsletter and get 10% off your first purchase</p>
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Search..." />
+        </div>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+<div class="copyright">
+  Copyright © 2026 Gloss & Grace – Developed by Aptech batch no 2510G1
+</div>
+
+<a href="https://wa.me/923177575701" target="_blank" class="whatsapp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+
+<script>
+
+const data=[
+{name:"Hair Dryer",img:"dryer.png",usage:"Dry hair quickly.",brands:["Philips","Dyson","Remington"]},
+{name:"Straightener",img:"straightner.png",usage:"Smooth hair.",brands:["Philips","Nova","Remington"]},
+{name:"Steamer",img:"steamer.png",usage:"Deep conditioning.",brands:["Nova","Conair","InStyler"]},
+{name:"Massager",img:"massager.png",usage:"Scalp stimulation.",brands:["Beurer","Philips","Nova"]},
+{name:"Clipper",img:"clips.png",usage:"Trim hair.",brands:["Wahl","Panasonic","Nova"]},
+{name:"Rollers",img:"roller.png",usage:"Curl hair.",brands:["Remington","Conair","Philips"]},
+{name:"Hot Comb",img:"hot combs.png",usage:"Straighten fast.",brands:["Revlon","Dafni","Babyliss"]},
+{name:"Brush Set",img:"brush set.png",usage:"Detangle.",brands:["Kent","Remington","Tangle Teezer"]}
+];
+
+/* CARDS */
+document.getElementById("cards").innerHTML=data.map((p,i)=>`
+<div class="col-md-3 col-sm-6">
+<div class="equip-card">
+<img src="${p.img}">
+<h5 class="text-warning">${p.name}</h5>
+<button class="view-btn" data-bs-toggle="modal" data-bs-target="#m${i}">View Details</button>
+</div>
+</div>
+`).join("");
+
+/* MODALS */
+document.body.insertAdjacentHTML("beforeend",
+data.map((p,i)=>`
+<div class="modal fade" id="m${i}">
+<div class="modal-dialog modal-lg modal-dialog-centered">
+<div class="modal-content p-4">
+
+<h4 class="modal-title">${p.name}</h4>
+<img src="${p.img}" class="modal-img">
+
+<p>${p.usage}</p>
+<p><b>Brands:</b> ${p.brands.join(", ")}</p>
+
+<button class="compare-btn" data-bs-toggle="modal" data-bs-target="#c${i}" data-bs-dismiss="modal">Compare</button>
+
+</div>
+</div>
+</div>
+
+<div class="modal fade" id="c${i}">
+<div class="modal-dialog modal-xl modal-dialog-centered">
+<div class="modal-content p-4">
+
+<h4 class="modal-title">Compare ${p.name}</h4>
+
+<table>
+<tr><th>Select</th><th>Brand</th><th>Price</th><th>Stock</th></tr>
+
+${p.brands.map(b=>`
+<tr>
+<td><input type="checkbox"></td>
+<td>${b}</td>
+<td>$${Math.floor(Math.random()*100+50)}</td>
+<td>${Math.floor(Math.random()*20+1)}</td>
+</tr>`).join("")}
+
+</table>
+
+<div class="text-end mt-3">
+<button class="compare-btn" onclick="openCart('${p.name}','${p.img}')">Add To Cart</button>
+</div>
+
+</div>
+</div>
+</div>
+`).join("")
+);
+
+/* CART */
+function openCart(name,img){
+document.getElementById("cartTitle").innerText=name;
+document.getElementById("cartImg").src=img;
+document.getElementById("qty").value=1;
+new bootstrap.Modal(cartModal).show();
+}
+
+/* QTY */
+function qty(v){
+let q=document.getElementById("qty");
+let val=parseInt(q.value)+v;
+if(val<1) val=1;
+q.value=val;
+}
+
+/* ADD */
+function addCart(){
+alert(document.getElementById("qty").value+" item added to cart");
+bootstrap.Modal.getInstance(cartModal).hide();
+}
+
+/* BUY NOW */
+function buyNow(){
+window.location.href="delivery method.html";
+}
+
+<div class="modal fade" id="addToCartModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-md">
+    <div class="modal-content" style="background:#111; border:1px solid var(--gold); border-radius:15px;">
+      <div class="modal-header border-0">
+        <h5 class="modal-title text-warning" id="cartProductName">Product</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-light">
+        <div class="row g-3">
+          <div class="col-md-5">
+            <img id="cartProductImg" src="" class="img-fluid rounded" alt="Product" style="object-fit:contain; height:200px;">
+          </div>
+          <div class="col-md-7">
+            <p>
+              <span style="text-decoration:line-through; opacity:0.6;">Rs 7,000</span>
+              <span class="text-danger fw-bold"> Rs 3,099</span>
+              <span class="badge bg-danger">56% OFF</span>
+            </p>
+            <p class="mb-1 fw-bold">Quantity:</p>
+            <div class="d-flex align-items-center mb-3">
+              <button class="btn btn-outline-light btn-sm me-2" onclick="changeQty(-1)">-</button>
+              <input type="text" id="cartQty" value="1" readonly style="width:40px; text-align:center; background:#111; color:#fff; border:1px solid #444; border-radius:5px;">
+              <button class="btn btn-outline-light btn-sm ms-2" onclick="changeQty(1)">+</button>
+            </div>
+            <div class="d-grid gap-2">
+              <button class="btn btn-dark text-light border" onclick="confirmCart()">ADD TO CART</button>
+              <button class="btn btn-secondary text-light" id="buyNowBtn">BUY IT NOW</button>
+            </div>
+            <!-- DELIVERY & SHIPMENT BUTTONS (Initially hidden) -->
+            <div id="buyNowOptions" class="buy-options mt-2" style="display:none; gap:10px;">
+              <a href="delivery-method.html" class="btn btn-outline-warning">Delivery</a>
+              <a href="shipment.html" class="btn btn-outline-warning">Shipment</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+function openAddToCart(name,img){
+  document.getElementById('cartProductName').innerText = name;
+  document.getElementById('cartProductImg').src = img;
+  document.getElementById('cartQty').value = 1;
+  document.getElementById('buyNowOptions').style.display = 'none'; // hide initially
+  const cartModal = new bootstrap.Modal(document.getElementById('addToCartModal'));
+  cartModal.show();
+}
+
+function changeQty(val){
+  const qtyInput = document.getElementById('cartQty');
+  let qty = parseInt(qtyInput.value);
+  qty += val;
+  if(qty<1) qty=1;
+  qtyInput.value = qty;
+}
+
+function confirmCart(){
+  const qty = document.getElementById('cartQty').value;
+  const product = document.getElementById('cartProductName').innerText;
+  alert(qty + " x " + product + " added to cart!");
+  const cartModal = bootstrap.Modal.getInstance(document.getElementById('addToCartModal'));
+  cartModal.hide();
+}
+
+
+document.getElementById('buyNowBtn').addEventListener('click', function(){
+    const options = document.getElementById('buyNowOptions');
+    if(options.style.display === 'none'){
+        options.style.display = 'flex';
+    } else {
+        options.style.display = 'none';
+    }
+});
+
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

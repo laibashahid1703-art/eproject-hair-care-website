@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gloss & Grace | Luxury Contact</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    background:#000;
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+}
+
+.contact-section{
+    min-height:100vh;
+}
+
+.row{
+    min-height:100vh;
+    display:flex;
+    align-items:stretch;
+}
+
+
+.form-box{
+    background:rgba(17,17,17,0.85);
+    backdrop-filter:blur(12px);
+    padding:60px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    animation:fadeInLeft 1s ease forwards;
+}
+
+@keyframes fadeInLeft{
+    from{opacity:0; transform:translateX(-50px);}
+    to{opacity:1; transform:translateX(0);}
+}
+
+
+.brand-header{
+    border-bottom:1px solid rgba(198,169,107,0.3);
+    padding-bottom:30px;
+    animation:fadeDown 1s ease forwards;
+}
+
+@keyframes fadeDown{
+    from{opacity:0; transform:translateY(-40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.logo-icon i{
+    font-size:45px;
+    color:#c6a96b;
+    transition:0.4s;
+}
+.head{ font-size:45px;
+    color:#c6a96b;
+    transition:0.4s;
+}
+
+.logo-icon i:hover{
+    transform:rotate(15deg) scale(1.1);
+    color:#e6c27a;
+}
+
+.brand-title{
+    color:#c6a96b;
+    letter-spacing:6px;
+    font-weight:600;
+}
+
+.brand-subtitle{
+    letter-spacing:4px;
+    font-size:12px;
+    color:#fff;
+}
+
+
+.form-floating > .form-control{
+    background:transparent;
+    border:1px solid #c6a96b;
+    color:#fff;
+}
+
+.form-floating > .form-control:focus{
+    border-color:#e6c27a;
+    box-shadow:none;
+}
+
+.form-floating > label{
+    color:#c6a96b;
+}
+
+.btn-custom{
+    background:#c6a96b;
+    color:#000;
+    font-weight:600;
+    transition:0.4s;
+}
+
+.btn-custom:hover{
+    background:#e6c27a;
+    transform:translateY(-3px);
+}
+
+.error{
+    color:#ff4d4d;
+    font-size:13px;
+}
+
+
+
+.video-box{
+    position:relative;
+    overflow:hidden;
+}
+
+.video-box video{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+
+.video-overlay{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(198,169,107,0.25);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:#fff;
+    padding:20px;
+}
+
+.overlay-text{
+    animation:fadeUp 1.2s ease forwards;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.overlay-text h2{
+    font-weight:600;
+    letter-spacing:3px;
+}
+
+
+@media(max-width:992px){
+
+    .row{
+        flex-direction:column;
+        min-height:auto;
+    }
+
+    .video-box{
+        height:350px;
+    }
+
+    .video-box video{
+        position:relative;
+    }
+
+}
+
+</style>
+</head>
+
+<body>  
+    <nav class="navbar navbar-expand-lg" style="padding:10px 20px;" >
+<div class="container-fluid" style="display:flex; align-items:center;"><img src="logo.PNG" style="height:40px; width:40px; border: 5px; object-fit:cover; margin-right:10px;">
+
+   <a class="navbar-brand" href="index.html"
+       style="font-size:28px; font-weight:600; margin:0;">
+       Gloss & Grace
+    </a>
+<!-- <a class="navbar-brand" href="#"></i>Gloss & Grace</a> -->
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="nav">
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+
+<li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Treatments</a>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="hair therapy.html">Hair Loss</a></li>
+    <li><a class="dropdown-item" href="greyinghair.html">Graying</a></li>
+    <li><a class="dropdown-item" href="hair-therapy.html">Hair Growth Therapy</a></li>
+    <li><a class="dropdown-item" href="premature.html">Premature Baldness</a></li>
+  </ul>
+</li>
+
+<li class="nav-item"><a class="nav-link" href="remedies.html">Home Remedies</a></li>
+<li class="nav-item"><a class="nav-link" href="equipments.html">Equipments</a></li>
+<li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+<li class="nav-item"><a class="nav-link" href="latest-development.html">Latest</a></li>
+<li class="nav-item"><a class="nav-link" href="contact us.html">Contact us</a></li>
+<li class="nav-item"><a class="nav-link" href="aboutus.html">About us</a></li>
+<li class="nav-item"><a class="nav-link" href="shipment.html">Shipment</a></li>
+<li class="nav-item"><a class="nav-link" href="delivery method.html">Delivery</a></li>
+
+</ul>
+</div>
+</div>
+</nav>
+
+<section class="contact-section">
+<div class="container-fluid">
+<div class="row g-0">
+
+    
+    <div class="col-lg-6 form-box text-white">
+
+        <div class="text-center mb-5 brand-header">
+            <div class="logo-icon mb-3">
+                <i class="fa-solid fa-spa"></i>
+            </div>
+            <h1 class="brand-title">GLOSS & GRACE</h1>
+            <p class="brand-subtitle">HAIR CARE SALON</p>
+        </div>
+    <div class="head">CONTACT US </div>
+        <form id="contactForm" novalidate>
+
+            <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="name" placeholder="Name">
+                <label>Name</label>
+                <div class="error" id="nameError"></div>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="email" class="form-control" id="email" placeholder="Email">
+                <label>Email</label>
+                <div class="error" id="emailError"></div>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="phone" placeholder="Phone">
+                <label>Phone</label>
+                <div class="error" id="phoneError"></div>
+            </div>
+
+            <div class="form-floating mb-3">
+                <textarea class="form-control" placeholder="Message" id="message" style="height:100px"></textarea>
+                <label>Message</label>
+                <div class="error" id="messageError"></div>
+            </div>
+
+            <button type="submit" class="btn btn-custom w-100 mt-3">
+                Send Message
+            </button>
+
+        </form>
+
+    </div>
+
+    
+    <div class="col-lg-6 video-box p-0">
+
+        <video autoplay muted loop playsinline>
+            <source src="contact.mp4" type="video/mp4">
+        </video>
+
+        <div class="video-overlay">
+            <div class="overlay-text">
+                <h2>Luxury Hair Experience</h2>
+                <p>Where Beauty Meets Elegance</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+const form = document.getElementById("contactForm");
+const name = document.getElementById("name");
+const email = document.getElementById("email");
+const phone = document.getElementById("phone");
+const message = document.getElementById("message");
+
+const nameError = document.getElementById("nameError");
+const emailError = document.getElementById("emailError");
+const phoneError = document.getElementById("phoneError");
+const messageError = document.getElementById("messageError");
+
+function validateName(){
+    if(name.value.trim().length < 3){
+        nameError.textContent = "Minimum 3 characters required";
+        return false;
+    }
+    nameError.textContent = "";
+    return true;
+}
+
+function validateEmail(){
+    const pattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if(!email.value.match(pattern)){
+        emailError.textContent="Enter valid email";
+        return false;
+    }
+    emailError.textContent="";
+    return true;
+}
+
+function validatePhone(){
+    const pattern=/^[0-9]{10,13}$/;
+    if(!phone.value.match(pattern)){
+        phoneError.textContent="Enter valid phone number";
+        return false;
+    }
+    phoneError.textContent="";
+    return true;
+}
+
+function validateMessage(){
+    if(message.value.trim().length<10){
+        messageError.textContent="Minimum 10 characters required";
+        return false;
+    }
+    messageError.textContent="";
+    return true;
+}
+
+name.addEventListener("input",validateName);
+email.addEventListener("input",validateEmail);
+phone.addEventListener("input",validatePhone);
+message.addEventListener("input",validateMessage);
+
+form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(validateName() && validateEmail() && validatePhone() && validateMessage()){
+        alert("Message Sent Successfully!");
+        form.reset();
+    }
+});
+
+</script>
+
+</body>
+</html>
